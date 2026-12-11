@@ -573,7 +573,7 @@ def enrich_from_bn_categories(players):
                     break
             key = normalize_name(en_name or page["title"])
             by_en_name[key] = {
-                "bn_title": page["title"],
+                "bn_title": re.sub(r"\s*\([^)]*\)\s*$", "", page["title"]).strip(),
                 "image": (page.get("thumbnail") or {}).get("source"),
             }
 
@@ -584,7 +584,7 @@ def enrich_from_bn_categories(players):
         )
         if not info:
             continue
-        if not player.get("name_bn") or player.get("name_bn_source") != "bn.wikipedia":
+        if player.get("name_bn_source") != "bn.wikipedia":
             player["name_bn"] = info["bn_title"]
             player["name_bn_source"] = "bn.wikipedia"
             updated_bn += 1
@@ -800,17 +800,17 @@ def build_dataset():
             if not player["image"] and player["name_bn"] in bn_images:
                 player["image"] = bn_images[player["name_bn"]]
 
-    # ২য় পাস: বাংলা উইকির ক্রিকেটার ক্যাটাগরি থেকে নাম/ছবি
-    enrich_from_bn_categories(players)
-
     print("→ ESPNcricinfo প্রোফাইল লিংক যোগ হচ্ছে...")
     add_cricinfo_links(players)
     add_cricinfo_links_from_extlinks(players)
 
+    # ২য় পাস: বাংলা উইকির ক্রিকেটার ক্যাটাগরি থেকে নাম/ছবি
+    enrich_from_bn_categories(players)
+
     # বাংলা উইকি আর্টিকেল না থাকলে প্রতিলিপি + বাংলা বর্ণনা
     for player in players:
         if player.get("name_bn"):
-            player["name_bn_source"] = "bn.wikipedia"
+            player.setdefault("name_bn_source", "bn.wikipedia")
         else:
             player["name_bn"] = transcribe_bn(player["name"], player["gender"])
             player["name_bn_source"] = "transliteration"

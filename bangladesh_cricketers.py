@@ -25,6 +25,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 ENWIKI_API = "https://en.wikipedia.org/w/api.php"
+BNWIKI_API = "https://bn.wikipedia.org/w/api.php"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 COMMONS_FILE_PATH = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 
@@ -310,6 +311,32 @@ def build_dataset():
                     filename.replace(" ", "_")
                 )
 
+    # বাংলা উইকি পেজে ছবি থাকলে সেটাও ব্যবহার করা হয়
+    remaining = [p for p in players if not p["image"] and p["name_bn"]]
+    if remaining:
+        print("→ {} জনের ছবি বাংলা উইকি থেকে খোঁজা হচ্ছে...".format(len(remaining)))
+        bn_images = {}
+        for group in chunked([p["name_bn"] for p in remaining], 40):
+            params = {
+                "action": "query",
+                "prop": "pageimages",
+                "piprop": "thumbnail",
+                "pithumbsize": "640",
+                "titles": "|".join(group),
+                "format": "json",
+                "formatversion": "2",
+            }
+            try:
+                data = http_json(BNWIKI_API, params)
+            except RuntimeError:
+                break
+            for page in data.get("query", {}).get("pages", []):
+                if page.get("thumbnail"):
+                    bn_images[page["title"]] = page["thumbnail"]["source"]
+        for player in players:
+            if not player["image"] and player["name_bn"] in bn_images:
+                player["image"] = bn_images[player["name_bn"]]
+
     for player in players:
         player.pop("_qid", None)
 
@@ -504,6 +531,14 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
 
     dataset = build_dataset()
+
+    # নিরাপত্তা যাচাই: হঠাৎ ডেটা কমে গেলে পুরোনো ভ্যালিড ফাইল অক্ষত রাখা হয়
+    total = dataset["meta"]["count"]["total"]
+    if total < 100:
+        raise SystemExit(
+            "❌ মাত্র {} জন খেলোয়াড় পাওয়া গেছে (প্রত্যাশিত ১০০+)। "
+            "সম্ভবত উইকি API সাময়িকভাবে ব্যর্থ হয়েছে — পুরোনো JSON অপরিবর্তিত রাখা হলো।".format(total)
+        )
 
     with open(JSON_PATH, "w", encoding="utf-8") as fh:
         json.dump(dataset, fh, ensure_ascii=False, indent=2)

@@ -15,14 +15,14 @@
       "https://www.espncricinfo.com",
       "https://bn.wikipedia.org"
     ],
-    "generated_at": "2026-12-11T18:00:24Z",
+    "generated_at": "2026-12-11T18:02:30Z",
     "count": {
       "total": 223,
       "men": 175,
       "women": 48,
       "with_image": 79,
       "without_image": 144,
-      "with_cricinfo": 152
+      "with_cricinfo": 217
     },
     "license_note": "Player photos are hosted on Wikimedia Commons under their respective free licenses; attribution is available on each image_page.",
     "generator": "https://github.com/mdmukul120/Mukul/blob/main/bangladesh_cricketers.py"
@@ -62,7 +62,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Abu_Hider",
       "wikidata": "https://www.wikidata.org/wiki/Q20631212",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/abu-hider-550137",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/550137",
       "page_title": "Abu Hider",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -121,7 +121,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Afif_Hossain",
       "wikidata": "https://www.wikidata.org/wiki/Q27978942",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/935995",
       "page_title": "Afif Hossain",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -159,7 +159,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Ahmed_Kamal_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q4695879",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56238",
       "page_title": "Ahmed Kamal (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -273,7 +273,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Aminul_Islam_Bulbul_in_2025.png",
       "wikipedia": "https://en.wikipedia.org/wiki/Aminul_Islam_(cricketer,_born_1968)",
       "wikidata": "https://www.wikidata.org/wiki/Q1170634",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56224",
       "page_title": "Aminul Islam (cricketer, born 1968)",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -291,7 +291,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Aminul_Islam_(cricketer,_born_1975)",
       "wikidata": "https://www.wikidata.org/wiki/Q4746486",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/aminul-islam-56225",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56225",
       "page_title": "Aminul Islam (cricketer, born 1975)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -309,7 +309,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Aminul_Islam_(cricketer,_born_1999)",
       "wikidata": "https://www.wikidata.org/wiki/Q48734960",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/aminul-islam-926597",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/926597",
       "page_title": "Aminul Islam (cricketer, born 1999)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -347,7 +347,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Anisur_Rahman_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3527456",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/anisur-rahman-56222",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56222",
       "page_title": "Anisur Rahman (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -460,7 +460,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Azhar_Hossain",
       "wikidata": "https://www.wikidata.org/wiki/Q3528932",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56229",
       "page_title": "Azhar Hossain",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -497,7 +497,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Dolar_Mahmud",
       "wikidata": "https://www.wikidata.org/wiki/Q12983134",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56209",
       "page_title": "Dolar Mahmud",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -517,7 +517,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Ebadot_Hossain",
       "wikidata": "https://www.wikidata.org/wiki/Q27049302",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/ebadot-hossain-932355",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/932355",
       "page_title": "Ebadot Hossain",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -651,7 +651,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Farhad_Reza_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Farhad_Reza",
       "wikidata": "https://www.wikidata.org/wiki/Q3528730",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55894",
       "page_title": "Farhad Reza",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -669,7 +669,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Faruk_Ahmed_%283%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Faruque_Ahmed",
       "wikidata": "https://www.wikidata.org/wiki/Q3527510",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/faruque-ahmed-55885",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55885",
       "page_title": "Faruque Ahmed",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -723,7 +723,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Gholam_Nousher",
       "wikidata": "https://www.wikidata.org/wiki/Q3528791",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55898",
       "page_title": "Gholam Nousher",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -741,7 +741,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Golam_Faruq_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3528584",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55897",
       "page_title": "Golam Faruq (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -778,7 +778,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Minister_Md._Hafizur_Rahman_c._1960.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Hafizur_Rahman_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3527727",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/hafizur-rahman-55907",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55907",
       "page_title": "Hafizur Rahman (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -815,7 +815,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Harunur_Rashid_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3529082",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55912",
       "page_title": "Harunur Rashid (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -835,7 +835,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Hasan_Mahmud_%28cricketer%29%2C_2024_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Hasan_Mahmud_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q41864131",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/926629",
       "page_title": "Hasan Mahmud (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -854,7 +854,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Hasan_Murad",
       "wikidata": "https://www.wikidata.org/wiki/Q61874635",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/990161",
       "page_title": "Hasan Murad",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -911,7 +911,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Jahangir_Alam_(cricketer,_born_1973)",
       "wikidata": "https://www.wikidata.org/wiki/Q6123143",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55932",
       "page_title": "Jahangir Alam (cricketer, born 1973)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -929,7 +929,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Jahangir_Alam_Talukdar",
       "wikidata": "https://www.wikidata.org/wiki/Q3528375",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55937",
       "page_title": "Jahangir Alam Talukdar",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -947,7 +947,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Jahangir_Shah",
       "wikidata": "https://www.wikidata.org/wiki/Q6123174",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55933",
       "page_title": "Jahangir Shah",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1005,7 +1005,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Jamaluddin_Ahmed",
       "wikidata": "https://www.wikidata.org/wiki/Q256532",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55938",
       "page_title": "Jamaluddin Ahmed",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1102,7 +1102,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Khaled_Ahmed_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Khaled_Ahmed",
       "wikidata": "https://www.wikidata.org/wiki/Q28225558",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/khaled-ahmed-927619",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/927619",
       "page_title": "Khaled Ahmed",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -1160,7 +1160,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Liton_Das_%283%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Litton_Das",
       "wikidata": "https://www.wikidata.org/wiki/Q6653212",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/litton-das-536936",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/536936",
       "page_title": "Litton Das",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -1178,7 +1178,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Mafizur_Rahman",
       "wikidata": "https://www.wikidata.org/wiki/Q6729506",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/mafizur-rahman-55965",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55965",
       "page_title": "Mafizur Rahman",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1215,7 +1215,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Mahbubur_Rahman_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3350114",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55966",
       "page_title": "Mahbubur Rahman (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1234,7 +1234,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Mahedi_Hasan",
       "wikidata": "https://www.wikidata.org/wiki/Q27049275",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/mahedi-hasan-833087",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/833087",
       "page_title": "Mahedi Hasan",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1290,7 +1290,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Mahmudul_Hasan_Joy_2024_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Mahmudul_Hasan_Joy",
       "wikidata": "https://www.wikidata.org/wiki/Q61996699",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1161381",
       "page_title": "Mahmudul Hasan Joy",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -1404,7 +1404,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Mazharul_Haque_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q6798509",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/mazharul-haque-55997",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55997",
       "page_title": "Mazharul Haque (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1424,7 +1424,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%A6%E0%A7%80_%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8_%E0%A6%AE%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Mehidy_Hasan_Miraz",
       "wikidata": "https://www.wikidata.org/wiki/Q20676918",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/mahedi-hasan-833087",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/629063",
       "page_title": "Mehidy Hasan Miraz",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -1481,7 +1481,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Minhajul_Abedin_Nannu_%283%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Minhajul_Abedin",
       "wikidata": "https://www.wikidata.org/wiki/Q3348271",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55971",
       "page_title": "Minhajul Abedin",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -1600,7 +1600,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Mohammad_Saifuddin_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Mohammad_Saifuddin",
       "wikidata": "https://www.wikidata.org/wiki/Q20676739",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/mohammad-saifuddin-629070",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/629070",
       "page_title": "Mohammad Saifuddin",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -1733,7 +1733,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Morshed_Ali_Khan",
       "wikidata": "https://www.wikidata.org/wiki/Q6914279",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/morshed-ali-khan-55974",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/55974",
       "page_title": "Morshed Ali Khan",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1790,7 +1790,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Mrittunjoy_Chowdhury",
       "wikidata": "https://www.wikidata.org/wiki/Q106555055",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1012137",
       "page_title": "Mrittunjoy Chowdhury",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1808,7 +1808,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Muktar_Ali",
       "wikidata": "https://www.wikidata.org/wiki/Q6933498",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/269332",
       "page_title": "Muktar Ali",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1826,7 +1826,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Munim_Shahriar",
       "wikidata": "https://www.wikidata.org/wiki/Q29596463",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/549950",
       "page_title": "Munim Shahriar",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -1903,7 +1903,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Nadif_Chowdhury",
       "wikidata": "https://www.wikidata.org/wiki/Q6957738",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56053",
       "page_title": "Nadif Chowdhury",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2001,7 +2001,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Najmul_Hossain_Shanto.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Najmul_Hossain_Shanto",
       "wikidata": "https://www.wikidata.org/wiki/Q20745307",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/629058",
       "page_title": "Najmul Hossain Shanto",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -2019,7 +2019,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Nasir_Ahmed_training%2C_23_January%2C_2009%2C_Dhaka_SBNS.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Nasir_Ahmed_(Bangladeshi_cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3527646",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56038",
       "page_title": "Nasir Ahmed (Bangladeshi cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -2058,7 +2058,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Nasum_Ahmed_on_2022.png",
       "wikipedia": "https://en.wikipedia.org/wiki/Nasum_Ahmed",
       "wikidata": "https://www.wikidata.org/wiki/Q27049299",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/348049",
       "page_title": "Nasum Ahmed",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -2076,7 +2076,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Nayeem_Hasan_05.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Nayeem_Hasan",
       "wikidata": "https://www.wikidata.org/wiki/Q28151623",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/932635",
       "page_title": "Nayeem Hasan",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -2132,7 +2132,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Neeyamur_Rashid",
       "wikidata": "https://www.wikidata.org/wiki/Q12984912",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56044",
       "page_title": "Neeyamur Rashid",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2150,7 +2150,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Nurul_Abedin",
       "wikidata": "https://www.wikidata.org/wiki/Q3527575",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56040",
       "page_title": "Nurul Abedin",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2189,7 +2189,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Parvez_Hossain_Emon",
       "wikidata": "https://www.wikidata.org/wiki/Q61874641",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/parvez-hossain-emon-1139511",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1139511",
       "page_title": "Parvez Hossain Emon",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2226,7 +2226,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Rafiqul_Alam_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q3528511",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56066",
       "page_title": "Rafiqul Alam (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2263,7 +2263,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Rakibul_Hasan_(cricketer,_born_2002)",
       "wikidata": "https://www.wikidata.org/wiki/Q62274543",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1012131",
       "page_title": "Rakibul Hasan (cricketer, born 2002)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2337,7 +2337,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Ripon_Mondol",
       "wikidata": "https://www.wikidata.org/wiki/Q111515221",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1276980",
       "page_title": "Ripon Mondol",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2375,7 +2375,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Rony_Talukdar",
       "wikidata": "https://www.wikidata.org/wiki/Q7366099",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/300617",
       "page_title": "Rony Talukdar",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2453,7 +2453,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Saiful_Islam_(cricketer,_born_1969)",
       "wikidata": "https://www.wikidata.org/wiki/Q7400044",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56094",
       "page_title": "Saiful Islam (cricketer, born 1969)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2490,7 +2490,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sajjad_Ahmed_(Bangladeshi_cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q7402669",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56096",
       "page_title": "Sajjad Ahmed (Bangladeshi cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2508,7 +2508,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Samiur_Rahman",
       "wikidata": "https://www.wikidata.org/wiki/Q3528800",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56097",
       "page_title": "Samiur Rahman",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2545,7 +2545,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Saqlain_Sajib",
       "wikidata": "https://www.wikidata.org/wiki/Q7421235",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/280737",
       "page_title": "Saqlain Sajib",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2563,7 +2563,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shadman_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q20631270",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/629057",
       "page_title": "Shadman Islam",
       "name_bn_source": "transliteration",
       "image_source": null
@@ -2581,7 +2581,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shafiuddin_Ahmed",
       "wikidata": "https://www.wikidata.org/wiki/Q7461069",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56101",
       "page_title": "Shafiuddin Ahmed",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2658,7 +2658,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shaheedur_Rahman",
       "wikidata": "https://www.wikidata.org/wiki/Q3528964",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56102",
       "page_title": "Shaheedur Rahman",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2773,7 +2773,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shariful_Haque",
       "wikidata": "https://www.wikidata.org/wiki/Q7489723",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/shariful-haque-56098",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56098",
       "page_title": "Shariful Haque",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2791,7 +2791,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sheikh_Salahuddin_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q7403477",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56118",
       "page_title": "Sheikh Salahuddin (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2809,7 +2809,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shohidul_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q27448014",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/shohidul-islam-56125",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56125",
       "page_title": "Shohidul Islam",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -2829,7 +2829,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Shoriful_Islam%2C_2024_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Shoriful_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q39901288",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/shoriful-islam-990039",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/990039",
       "page_title": "Shoriful Islam",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -2946,7 +2946,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sumon_Khan",
       "wikidata": "https://www.wikidata.org/wiki/Q61874758",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/sumon-khan-1163490",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1163490",
       "page_title": "Sumon Khan",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3062,7 +3062,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Tanbir_Hayder",
       "wikidata": "https://www.wikidata.org/wiki/Q7683933",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/421892",
       "page_title": "Tanbir Hayder",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3081,7 +3081,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Tanvir_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q29574779",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/tanvir-islam-932665",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/932665",
       "page_title": "Tanvir Islam",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3100,7 +3100,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Tanzid_Hasan",
       "wikidata": "https://www.wikidata.org/wiki/Q61889500",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/990023",
       "page_title": "Tanzid Hasan",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3120,7 +3120,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Tanzim_Hasan_Sakib_in_2024.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Tanzim_Hasan_Sakib",
       "wikidata": "https://www.wikidata.org/wiki/Q62521837",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/tanzim-hasan-sakib-1139520",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1139520",
       "page_title": "Tanzim Hasan Sakib",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3197,7 +3197,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Towhid_Hridoy.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Towhid_Hridoy",
       "wikidata": "https://www.wikidata.org/wiki/Q41864142",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/tawhid-hridoy-990031",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/990031",
       "page_title": "Towhid Hridoy",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3234,7 +3234,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Wahidul_Gani",
       "wikidata": "https://www.wikidata.org/wiki/Q7959794",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56162",
       "page_title": "Wahidul Gani",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3272,7 +3272,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Zahid_Razzak",
       "wikidata": "https://www.wikidata.org/wiki/Q3527491",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56165",
       "page_title": "Zahid Razzak",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3328,7 +3328,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Zakir_Hossain_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q8065101",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/zakir-hossain-56173",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/56173",
       "page_title": "Zakir Hossain (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3367,7 +3367,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Ayasha_Rahman_%281%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Ayasha_Rahman",
       "wikidata": "https://www.wikidata.org/wiki/Q15730198",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/301595",
       "page_title": "Ayasha Rahman",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3423,7 +3423,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Dilara_Akter",
       "wikidata": "https://www.wikidata.org/wiki/Q116770037",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/dilara-akter-1346729",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1346729",
       "page_title": "Dilara Akter",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3442,7 +3442,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Fahima_Khatun_%281%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Fahima_Khatun",
       "wikidata": "https://www.wikidata.org/wiki/Q16224580",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/fahima-khatun-627048",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/627048",
       "page_title": "Fahima Khatun",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3461,7 +3461,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Farzana_Hoque.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Fargana_Hoque",
       "wikidata": "https://www.wikidata.org/wiki/Q15730360",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/486995",
       "page_title": "Fargana Hoque",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3480,7 +3480,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Fariha_Trisna",
       "wikidata": "https://www.wikidata.org/wiki/Q109583819",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1195124",
       "page_title": "Fariha Trisna",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3498,7 +3498,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Habiba_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q126327883",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1429513",
       "page_title": "Habiba Islam",
       "name_bn_source": "transliteration",
       "image_source": null
@@ -3517,7 +3517,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Ishma_Tanjim",
       "wikidata": "https://www.wikidata.org/wiki/Q127627589",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1204961",
       "page_title": "Ishma Tanjim",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3536,7 +3536,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Jahanara_Alam.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Jahanara_Alam",
       "wikidata": "https://www.wikidata.org/wiki/Q15730284",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/343649",
       "page_title": "Jahanara Alam",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3555,7 +3555,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Jannatul_Ferdus_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q26838717",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1051219",
       "page_title": "Jannatul Ferdus (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3574,7 +3574,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Khadija_Tul_Kubra_%281%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Khadija_Tul_Kubra",
       "wikidata": "https://www.wikidata.org/wiki/Q15731323",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/khadija-tul-kubra-535871",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/535871",
       "page_title": "Khadija Tul Kubra",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3593,7 +3593,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Lata_Mondal",
       "wikidata": "https://www.wikidata.org/wiki/Q15730373",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/346295",
       "page_title": "Lata Mondal",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3630,7 +3630,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Marufa_Akter%2C_Bangladesh_women%27s_national_cricket_team_with_SH_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Marufa_Akter",
       "wikidata": "https://www.wikidata.org/wiki/Q116770041",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1332561",
       "page_title": "Marufa Akter",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3649,7 +3649,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:2020_ICC_W_T20_WC_I_v_B_02-24_Murshida_Khatun_%2801%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Murshida_Khatun",
       "wikidata": "https://www.wikidata.org/wiki/Q45155136",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1080264",
       "page_title": "Murshida Khatun",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3668,7 +3668,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Nahida_Akter_%282%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Nahida_Akter",
       "wikidata": "https://www.wikidata.org/wiki/Q21620406",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/924183",
       "page_title": "Nahida Akter",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3724,7 +3724,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Nuzhat_Tasnia",
       "wikidata": "https://www.wikidata.org/wiki/Q16225643",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/577190",
       "page_title": "Nuzhat Tasnia",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3743,7 +3743,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Panna_Ghosh.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Panna_Ghosh",
       "wikidata": "https://www.wikidata.org/wiki/Q15730313",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/301600",
       "page_title": "Panna Ghosh",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3799,7 +3799,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Ritu_Moni",
       "wikidata": "https://www.wikidata.org/wiki/Q21622105",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/ritu-moni-478808",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/478808",
       "page_title": "Ritu Moni",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3818,7 +3818,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Rubya_Haider",
       "wikidata": "https://www.wikidata.org/wiki/Q125523532",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/rubya-haider-1204963",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1204963",
       "page_title": "Rubya Haider",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3837,7 +3837,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Rumana_Ahmed_%281%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Rumana_Ahmed",
       "wikidata": "https://www.wikidata.org/wiki/Q15730389",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/343648",
       "page_title": "Rumana Ahmed",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3855,7 +3855,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sabikun_Nahar",
       "wikidata": "https://www.wikidata.org/wiki/Q127692314",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/sabikun-nahar-jesmin-1440552",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1440552",
       "page_title": "Sabikun Nahar",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3874,7 +3874,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Salma_Khatun_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Salma_Khatun",
       "wikidata": "https://www.wikidata.org/wiki/Q15730193",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/301603",
       "page_title": "Salma Khatun",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3893,7 +3893,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sanjida_Akter_Meghla",
       "wikidata": "https://www.wikidata.org/wiki/Q72918438",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/sanjida-akter-meghla-1205142",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1205142",
       "page_title": "Sanjida Akter Meghla",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -3912,7 +3912,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Sanjida_Islam_%281%29_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Sanjida_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q15731309",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/535869",
       "page_title": "Sanjida Islam",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3969,7 +3969,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Shamima_Sultana%2C_2020_%28cropped%29.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Shamima_Sultana",
       "wikidata": "https://www.wikidata.org/wiki/Q16225609",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/shamima-sultana-535870",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/535870",
       "page_title": "Shamima Sultana",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -3988,7 +3988,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Sharmin_Akhter.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Sharmin_Akhter",
       "wikidata": "https://www.wikidata.org/wiki/Q15731333",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/535868",
       "page_title": "Sharmin Akhter",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -4006,7 +4006,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sharmin_Sultana_(cricketer)",
       "wikidata": "https://www.wikidata.org/wiki/Q28363477",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/924179",
       "page_title": "Sharmin Sultana (cricketer)",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -4080,7 +4080,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shorifa_Khatun",
       "wikidata": "https://www.wikidata.org/wiki/Q125190400",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1405159",
       "page_title": "Shorifa Khatun",
       "name_bn_source": "transliteration",
       "image_source": null
@@ -4099,7 +4099,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Shorna_Akter",
       "wikidata": "https://www.wikidata.org/wiki/Q116768935",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1352206",
       "page_title": "Shorna Akter",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -4118,7 +4118,7 @@
       "image_page": "https://commons.wikimedia.org/wiki/File:Bangladesh_women%27s_national_cricketer_Sobhana_Mostary.jpeg",
       "wikipedia": "https://en.wikipedia.org/wiki/Sobhana_Mostary",
       "wikidata": "https://www.wikidata.org/wiki/Q53437660",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/sobhana-mostary-1145089",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1145089",
       "page_title": "Sobhana Mostary",
       "name_bn_source": "bn.wikipedia",
       "image_source": "Wikimedia Commons"
@@ -4175,7 +4175,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Sumaiya_Akter",
       "wikidata": "https://www.wikidata.org/wiki/Q125245738",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1352210",
       "page_title": "Sumaiya Akter",
       "name_bn_source": "transliteration",
       "image_source": null
@@ -4194,7 +4194,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Suraiya_Azmin",
       "wikidata": "https://www.wikidata.org/wiki/Q26838716",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/suraiya-azmin-1051217",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1051217",
       "page_title": "Suraiya Azmin",
       "name_bn_source": "bn.wikipedia",
       "image_source": null
@@ -4212,7 +4212,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Taj_Nehar",
       "wikidata": "https://www.wikidata.org/wiki/Q130405189",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/taj-nehar-1440554",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/1440554",
       "page_title": "Taj Nehar",
       "name_bn_source": "transliteration",
       "image_source": null
@@ -4250,7 +4250,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Tithy_Sarkar",
       "wikidata": "https://www.wikidata.org/wiki/Q15730286",
-      "cricinfo": "https://www.espncricinfo.com/cricketers/tithy-sarkar-301608",
+      "cricinfo": "https://www.espncricinfo.com/cricketers/301608",
       "page_title": "Tithy Sarkar",
       "name_bn_source": "bn.wikipedia",
       "image_source": null

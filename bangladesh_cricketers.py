@@ -412,8 +412,11 @@ CRICINFO_SKIP_LOGO = "default-player"
 
 
 CRICINFO_EXT_RE = re.compile(
-    r"https?://(?:www\.)?(?:espn)?cricinfo\.com/(?:cricketers?|player|ci/content/player)/([a-z0-9-]+)",
+    r"https?://(?:[a-z0-9-]+\.)*(?:espn)?cricinfo\.com/(?:cricketers?|player|ci/content/player)/([a-z0-9-]+)",
     re.IGNORECASE,
+)
+CRICINFO_EXT_NUMERIC_RE = re.compile(
+    r"cricinfo\.com/ci/content/player/(\d+)\.html", re.IGNORECASE
 )
 
 
@@ -450,11 +453,18 @@ def add_cricinfo_links_from_extlinks(players):
 
         for player in group:
             for link in by_title.get(player["page_title"], []):
-                match = CRICINFO_EXT_RE.search(link.get("url", ""))
-                if not match:
+                raw_url = link.get("url", "")
+                profile_id = None
+                match = CRICINFO_EXT_RE.search(raw_url)
+                if match:
+                    profile_id = match.group(1).split("?")[0].strip("/").lower()
+                else:
+                    numeric = CRICINFO_EXT_NUMERIC_RE.search(raw_url)
+                    if numeric:
+                        profile_id = numeric.group(1)
+                if not profile_id:
                     continue
-                profile_id = match.group(1).split("?")[0].strip("/").lower()
-                if not is_valid_cricinfo_id(profile_id):
+                if not profile_id.isdigit() and not is_valid_cricinfo_id(profile_id):
                     continue
                 player["cricinfo"] = "https://www.espncricinfo.com/cricketers/{}".format(profile_id)
                 found += 1
@@ -481,9 +491,9 @@ def add_cricinfo_images(players):
             continue
 
         image = None
-        # Next.js-এর ভেতরের JSON-এ imageId / defaultImageId
+        # Next.js-এর ভেতরের JSON-এ imageId
         match = re.search(r'"imageId"\s*:\s*"([A-Za-z0-9_./-]+)"', html)
-        if match:
+        if match and "default" not in match.group(1).lower():
             image = "https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_320/lsci/" + match.group(1)
 
         if not image:

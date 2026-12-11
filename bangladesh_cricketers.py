@@ -500,6 +500,163 @@ def add_cricinfo_images(players):
 
 
 # --------------------------------------------------------------------------- #
+# 3c. ২য় পাস: বাংলা উইকি ক্যাটাগরি + Wikidata sitelinks
+# --------------------------------------------------------------------------- #
+BN_CATEGORIES = [
+    "বিষয়শ্রেণী:বাংলাদেশ জাতীয় ক্রিকেট দলের ক্রিকেটার",
+    "বিষয়শ্রেণী:বাংলাদেশের টেস্ট ক্রিকেটার",
+    "বিষয়শ্রেণী:বাংলাদেশের একদিনের আন্তর্জাতিক ক্রিকেটার",
+    "বিষয়শ্রেণী:বাংলাদেশের টুয়েন্টি২০ আন্তর্জাতিক ক্রিকেটার",
+    "বিষয়শ্রেণী:বাংলাদেশের নারী ক্রিকেটার",
+    "বিষয়শ্রেণী:বাংলাদেশী ক্রিকেটার",
+]
+
+
+def bn_category_pages():
+    pages = {}
+    for category in BN_CATEGORIES:
+        try:
+            data = http_json(
+                BNWIKI_API,
+                {
+                    "action": "query",
+                    "list": "categorymembers",
+                    "cmtitle": category,
+                    "cmlimit": "500",
+                    "cmtype": "page",
+                    "cmprop": "title",
+                    "format": "json",
+                    "formatversion": "2",
+                },
+            )
+        except RuntimeError:
+            continue
+        for member in data.get("query", {}).get("categorymembers", []):
+            title = member["title"]
+            if title.startswith("তালিকা") or "list of" in title.lower():
+                continue
+            pages[title] = category
+    return pages
+
+
+def enrich_from_bn_categories(players):
+    bn_pages = bn_category_pages()
+    print("→ বাংলা উইকি থেকে {} ক্রিকেটার পাওয়া গেছে".format(len(bn_pages)))
+    if not bn_pages:
+        return
+
+    # bn পেজের সাথে সংযুক্ত ইংরেজি নাম বের করার জন্য langlinks
+    by_en_name = {}
+    for group in chunked(sorted(bn_pages), 40):
+        try:
+            data = http_json(
+                BNWIKI_API,
+                {
+                    "action": "query",
+                    "prop": "langlinks|pageimages",
+                    "lllang": "en",
+                    "lllimit": "500",
+                    "piprop": "thumbnail",
+                    "pithumbsize": "640",
+                    "titles": "|".join(group),
+                    "format": "json",
+                    "formatversion": "2",
+                },
+            )
+        except RuntimeError:
+            continue
+        for page in data.get("query", {}).get("pages", []):
+            en_name = None
+            for link in page.get("langlinks", []):
+                if link.get("lang") == "en":
+                    en_name = link.get("title")
+                    break
+            key = normalize_name(en_name or page["title"])
+            by_en_name[key] = {
+                "bn_title": page["title"],
+                "image": (page.get("thumbnail") or {}).get("source"),
+            }
+
+    updated_bn = updated_img = 0
+    for player in players:
+        info = by_en_name.get(normalize_name(player["name"])) or by_en_name.get(
+            normalize_name(player["page_title"])
+        )
+        if not info:
+            continue
+        if not player.get("name_bn") or player.get("name_bn_source") != "bn.wikipedia":
+            player["name_bn"] = info["bn_title"]
+            player["name_bn_source"] = "bn.wikipedia"
+            updated_bn += 1
+        if not player.get("image") and info["image"]:
+            player["image"] = info["image"]
+            updated_img += 1
+
+    print("   নাম আপডেট: {} | নতুন ছবি: {}".format(updated_bn, updated_img))
+
+
+def enrich_from_wikidata_sitelinks(players):
+    """যাদের এখনো ছবি নেই: Wikidata → enwiki pageimage (সর্বশেষ চেষ্টা)।"""
+    pending = {}
+    for player in players:
+        if player.get("image") or not player.get("wikidata"):
+            continue
+        qid = player["wikidata"].rsplit("/", 1)[-1]
+        pending[qid] = player
+    if not pending:
+        return
+
+    print("→ {} জনের ছবি Wikidata sitelinks থেকে শেষ চেষ্টা...".format(len(pending)))
+    found = 0
+    for group in chunked(sorted(pending), 40):
+        try:
+            data = http_json(
+                WIKIDATA_API,
+                {
+                    "action": "wbgetentities",
+                    "ids": "|".join(group),
+                    "props": "sitelinks",
+                    "sitefilter": "enwiki",
+                    "format": "json",
+                },
+            )
+        except RuntimeError:
+            continue
+        titles = []
+        qid_by_title = {}
+        for qid, entity in data.get("entities", {}).items():
+            sitelink = (entity.get("sitelinks") or {}).get("enwiki")
+            if sitelink:
+                titles.append(sitelink["title"])
+                qid_by_title[sitelink["title"]] = qid
+        if not titles:
+            continue
+        try:
+            page_data = http_json(
+                ENWIKI_API,
+                {
+                    "action": "query",
+                    "prop": "pageimages",
+                    "piprop": "thumbnail",
+                    "pithumbsize": "640",
+                    "titles": "|".join(titles),
+                    "redirects": "1",
+                    "format": "json",
+                    "formatversion": "2",
+                },
+            )
+        except RuntimeError:
+            continue
+        for page in page_data.get("query", {}).get("pages", []):
+            thumb = (page.get("thumbnail") or {}).get("source")
+            qid = qid_by_title.get(page.get("title"))
+            if thumb and qid in pending:
+                pending[qid]["image"] = thumb
+                found += 1
+    print("   নতুন ছবি পাওয়া গেছে: {}".format(found))
+
+
+# --------------------------------------------------------------------------- #
 # 4. ডেটাসেট তৈরি
 # --------------------------------------------------------------------------- #
 def build_dataset():

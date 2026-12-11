@@ -1,0 +1,34 @@
+name: Bangladesh Cricketers Dataset (Names + Photos)
+
+on:
+  schedule:
+    # প্রতি মাসের ১ তারিখে অটোমেটিক আপডেট
+    - cron: '0 6 1 * *'
+  workflow_dispatch: # ম্যানুয়ালি চালানোর জন্য
+
+permissions:
+  contents: write
+
+jobs:
+  build-dataset:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build Bangladesh cricketers dataset
+        run: python bangladesh_cricketers.py
+
+      - name: Commit JSON + gallery
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add output/bangladesh_cricketers.json output/bangladesh_cricketers.html
+          git diff --staged --quiet || git commit -m "Auto update: Bangladesh cricketers dataset (names + photos)"
+          git push

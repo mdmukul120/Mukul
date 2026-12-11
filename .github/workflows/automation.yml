@@ -10,6 +10,10 @@ jobs:
   build-and-sync:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write
+      actions: write
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -29,10 +33,22 @@ jobs:
           SOURCE_URLS: ${{ secrets.SOURCE_URLS }}
         run: python automate.py
 
+      - name: Trigger Bangladesh cricketers dataset build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # স্বাধীন workflow ডিফল্ট ব্র্যাঞ্চে এলে এটা স্বয়ংক্রিয়ভাবে বন্ধ হয়ে যাবে
+          if gh api "repos/${{ github.repository }}/contents/.github/workflows/cricketers.yml?ref=${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh workflow run cricketers.yml --ref "${{ github.ref_name }}" || echo "cricketers.yml dispatch skipped"
+          else
+            echo "cricketers.yml not found — skipped"
+          fi
+
       - name: Push Updated Files to Repo
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           git add output/
+          git add bangladesh_cricketers.py
           git diff-index --quiet HEAD || git commit -m "Auto update: 15-min refresh playlist and images"
           git push

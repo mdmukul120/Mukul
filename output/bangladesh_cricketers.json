@@ -15,13 +15,13 @@
       "https://www.espncricinfo.com",
       "https://bn.wikipedia.org"
     ],
-    "generated_at": "2026-12-11T18:04:42Z",
+    "generated_at": "2026-12-11T18:07:38Z",
     "count": {
       "total": 223,
       "men": 175,
       "women": 48,
-      "with_image": 79,
-      "without_image": 144,
+      "with_image": 80,
+      "without_image": 143,
       "with_cricinfo": 217
     },
     "license_note": "Player photos are hosted on Wikimedia Commons under their respective free licenses; attribution is available on each image_page.",
@@ -1343,15 +1343,15 @@
         "Test",
         "ODI"
       ],
-      "image": null,
-      "image_original": null,
-      "image_page": null,
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Manjural_Islam_Rana.jpg?width=640",
+      "image_original": "https://commons.wikimedia.org/wiki/Special:FilePath/Manjural_Islam_Rana.jpg",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Manjural_Islam_Rana.jpg",
       "wikipedia": "https://en.wikipedia.org/wiki/Manjural_Islam_Rana",
       "wikidata": "https://www.wikidata.org/wiki/Q3345871",
       "cricinfo": "https://www.espncricinfo.com/cricketers/manzarul-islam-55991",
       "page_title": "Manjural Islam Rana",
       "name_bn_source": "bn.wikipedia",
-      "image_source": null
+      "image_source": "Wikimedia Commons"
     },
     {
       "id": "marshall-ayub",

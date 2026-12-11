@@ -15,7 +15,7 @@
       "https://www.espncricinfo.com",
       "https://bn.wikipedia.org"
     ],
-    "generated_at": "2026-12-11T17:58:02Z",
+    "generated_at": "2026-12-11T18:00:24Z",
     "count": {
       "total": 223,
       "men": 175,
@@ -31,7 +31,7 @@
     {
       "id": "abdur-razzak",
       "name": "Abdur Razzak",
-      "name_bn": "আব্দুর রাজ্জাক (ক্রিকেটার)",
+      "name_bn": "আব্দুর রাজ্জাক",
       "gender": "men",
       "formats": [
         "Test",
@@ -90,7 +90,7 @@
     {
       "id": "abul-hasan",
       "name": "Abul Hasan",
-      "name_bn": "আবুল হাসান (ক্রিকেটার)",
+      "name_bn": "আবুল হাসান",
       "gender": "men",
       "formats": [
         "Test",
@@ -224,7 +224,7 @@
     {
       "id": "alamgir-kabir",
       "name": "Alamgir Kabir",
-      "name_bn": "আলমগীর কবির (ক্রিকেটার)",
+      "name_bn": "আলমগীর কবির",
       "gender": "men",
       "formats": [
         "Test"
@@ -262,7 +262,7 @@
     {
       "id": "aminul-islam",
       "name": "Aminul Islam",
-      "name_bn": "আমিনুল ইসলাম (ক্রিকেটার, জন্ম ১৯৯৯)",
+      "name_bn": "আমিনুল ইসলাম",
       "gender": "men",
       "formats": [
         "Test",
@@ -281,7 +281,7 @@
     {
       "id": "aminul-islam-2",
       "name": "Aminul Islam",
-      "name_bn": "আমিনুল ইসলাম (ক্রিকেটার, জন্ম ১৯৯৯)",
+      "name_bn": "আমিনুল ইসলাম",
       "gender": "men",
       "formats": [
         "ODI"
@@ -299,7 +299,7 @@
     {
       "id": "aminul-islam-3",
       "name": "Aminul Islam",
-      "name_bn": "আমিনুল ইসলাম (ক্রিকেটার, জন্ম ১৯৯৯)",
+      "name_bn": "আমিনুল ইসলাম",
       "gender": "men",
       "formats": [
         "T20I"
@@ -355,7 +355,7 @@
     {
       "id": "anwar-hossain",
       "name": "Anwar Hossain",
-      "name_bn": "আনোয়ার হোসেন (ক্রিকেটার)",
+      "name_bn": "আনোয়ার হোসেন",
       "gender": "men",
       "formats": [
         "Test",
@@ -768,7 +768,7 @@
     {
       "id": "hafizur-rahman",
       "name": "Hafizur Rahman",
-      "name_bn": "হাফিজুর রহমান (ক্রিকেটার)",
+      "name_bn": "হাফিজুর রহমান",
       "gender": "men",
       "formats": [
         "ODI"
@@ -805,7 +805,7 @@
     {
       "id": "harunur-rashid",
       "name": "Harunur Rashid",
-      "name_bn": "হারুনুর রশীদ (ক্রিকেটার)",
+      "name_bn": "হারুনুর রশীদ",
       "gender": "men",
       "formats": [
         "ODI"
@@ -901,7 +901,7 @@
     {
       "id": "jahangir-alam",
       "name": "Jahangir Alam",
-      "name_bn": "জাহাঙ্গীর আলম (ক্রিকেটার)",
+      "name_bn": "জাহাঙ্গীর আলম",
       "gender": "men",
       "formats": [
         "ODI"
@@ -955,7 +955,7 @@
     {
       "id": "jahurul-islam",
       "name": "Jahurul Islam",
-      "name_bn": "জহুরুল ইসলাম (ক্রিকেটার)",
+      "name_bn": "জহুরুল ইসলাম",
       "gender": "men",
       "formats": [
         "Test",
@@ -995,7 +995,7 @@
     {
       "id": "jamaluddin-ahmed",
       "name": "Jamaluddin Ahmed",
-      "name_bn": "জামাল উদ্দীন আহমেদ (ক্রিকেটার)",
+      "name_bn": "জামাল উদ্দীন আহমেদ",
       "gender": "men",
       "formats": [
         "ODI"
@@ -1168,7 +1168,7 @@
     {
       "id": "mafizur-rahman",
       "name": "Mafizur Rahman",
-      "name_bn": "মফিজুর রহমান (ক্রিকেটার)",
+      "name_bn": "মফিজুর রহমান",
       "gender": "men",
       "formats": [
         "ODI"
@@ -1186,7 +1186,7 @@
     {
       "id": "mahbubul-alam",
       "name": "Mahbubul Alam",
-      "name_bn": "মাহবুবুল আলম (ক্রিকেটার)",
+      "name_bn": "মাহবুবুল আলম",
       "gender": "men",
       "formats": [
         "Test",
@@ -1205,7 +1205,7 @@
     {
       "id": "mahbubur-rahman",
       "name": "Mahbubur Rahman",
-      "name_bn": "মাহবুবুর রহমান (ক্রিকেটার)",
+      "name_bn": "মাহবুবুর রহমান",
       "gender": "men",
       "formats": [
         "ODI"
@@ -1432,7 +1432,7 @@
     {
       "id": "mehrab-hossain",
       "name": "Mehrab Hossain",
-      "name_bn": "মেহরাব হোসেন (ক্রিকেটার, জন্ম ১৯৮৭)",
+      "name_bn": "মেহরাব হোসেন",
       "gender": "men",
       "formats": [
         "Test",
@@ -1451,7 +1451,7 @@
     {
       "id": "mehrab-hossain-2",
       "name": "Mehrab Hossain",
-      "name_bn": "মেহরাব হোসেন (ক্রিকেটার, জন্ম ১৯৮৭)",
+      "name_bn": "মেহরাব হোসেন",
       "gender": "men",
       "formats": [
         "Test",
@@ -1471,7 +1471,7 @@
     {
       "id": "minhajul-abedin",
       "name": "Minhajul Abedin",
-      "name_bn": "মিনহাজুল আবেদীন (ক্রিকেটার)",
+      "name_bn": "মিনহাজুল আবেদীন",
       "gender": "men",
       "formats": [
         "ODI"
@@ -1569,7 +1569,7 @@
     {
       "id": "mohammad-rafique",
       "name": "Mohammad Rafique",
-      "name_bn": "মোহাম্মদ রফিক (ক্রিকেটার)",
+      "name_bn": "মোহাম্মদ রফিক",
       "gender": "men",
       "formats": [
         "Test",
@@ -1646,7 +1646,7 @@
     {
       "id": "mohammad-sharif",
       "name": "Mohammad Sharif",
-      "name_bn": "মোহাম্মদ শরীফ (ক্রিকেটার)",
+      "name_bn": "মোহাম্মদ শরীফ",
       "gender": "men",
       "formats": [
         "Test",
@@ -1665,7 +1665,7 @@
     {
       "id": "mohammed-nazimuddin",
       "name": "Mohammed Nazimuddin",
-      "name_bn": "নাজিমউদ্দিন (ক্রিকেটার)",
+      "name_bn": "নাজিমউদ্দিন",
       "gender": "men",
       "formats": [
         "Test",
@@ -1705,7 +1705,7 @@
     {
       "id": "moniruzzaman",
       "name": "Moniruzzaman",
-      "name_bn": "মনিরুজ্জামান (ক্রিকেটার)",
+      "name_bn": "মনিরুজ্জামান",
       "gender": "men",
       "formats": [
         "ODI"
@@ -1761,7 +1761,7 @@
     {
       "id": "mosharraf-hossain",
       "name": "Mosharraf Hossain",
-      "name_bn": "মোশাররফ হোসেন (ক্রিকেটার)",
+      "name_bn": "মোশাররফ হোসেন",
       "gender": "men",
       "formats": [
         "ODI"
@@ -2027,7 +2027,7 @@
     {
       "id": "nasir-hossain",
       "name": "Nasir Hossain",
-      "name_bn": "নাসির হোসেন (সিলেট ক্রিকেটার)",
+      "name_bn": "নাসির হোসেন",
       "gender": "men",
       "formats": [
         "Test",
@@ -2253,7 +2253,7 @@
     {
       "id": "rakibul-hasan",
       "name": "Rakibul Hasan",
-      "name_bn": "রকিবুল হাসান (ক্রিকেটার, জন্ম ১৯৮৮)",
+      "name_bn": "রকিবুল হাসান",
       "gender": "men",
       "formats": [
         "T20I"
@@ -2289,7 +2289,7 @@
     {
       "id": "raqibul-hasan",
       "name": "Raqibul Hasan",
-      "name_bn": "রকিবুল হাসান (ক্রিকেটার, জন্ম ১৯৮৭)",
+      "name_bn": "রকিবুল হাসান",
       "gender": "men",
       "formats": [
         "ODI"
@@ -2307,7 +2307,7 @@
     {
       "id": "raqibul-hasan-2",
       "name": "Raqibul Hasan",
-      "name_bn": "রকিবুল হাসান (ক্রিকেটার, জন্ম ১৯৮৭)",
+      "name_bn": "রকিবুল হাসান",
       "gender": "men",
       "formats": [
         "Test",
@@ -2609,7 +2609,7 @@
     {
       "id": "shahadat-hossain",
       "name": "Shahadat Hossain",
-      "name_bn": "শাহাদাত হোসেন (ক্রিকেটার, জন্ম ২০০২)",
+      "name_bn": "শাহাদাত হোসেন",
       "gender": "men",
       "formats": [
         "Test",
@@ -2629,7 +2629,7 @@
     {
       "id": "shahadat-hossain-2",
       "name": "Shahadat Hossain",
-      "name_bn": "শাহাদাত হোসেন (ক্রিকেটার, জন্ম ২০০২)",
+      "name_bn": "শাহাদাত হোসেন",
       "gender": "men",
       "formats": [
         "Test",
@@ -2743,7 +2743,7 @@
     {
       "id": "shamsur-rahman",
       "name": "Shamsur Rahman",
-      "name_bn": "শামসুর রহমান (ক্রিকেটার)",
+      "name_bn": "শামসুর রহমান",
       "gender": "men",
       "formats": [
         "Test",
@@ -2799,7 +2799,7 @@
     {
       "id": "shohidul-islam",
       "name": "Shohidul Islam",
-      "name_bn": "শহীদুল ইসলাম (ক্রিকেটার)",
+      "name_bn": "শহীদুল ইসলাম",
       "gender": "men",
       "formats": [
         "T20I"
@@ -2817,7 +2817,7 @@
     {
       "id": "shoriful-islam",
       "name": "Shoriful Islam",
-      "name_bn": "শরিফুল ইসলাম (ক্রিকেটার)",
+      "name_bn": "শরিফুল ইসলাম",
       "gender": "men",
       "formats": [
         "Test",
@@ -3147,7 +3147,7 @@
     {
       "id": "tareq-aziz",
       "name": "Tareq Aziz",
-      "name_bn": "তারেক আজিজ (ক্রিকেটার)",
+      "name_bn": "তারেক আজিজ",
       "gender": "men",
       "formats": [
         "Test",
@@ -3242,7 +3242,7 @@
     {
       "id": "yasir-ali",
       "name": "Yasir Ali",
-      "name_bn": "ইয়াসির আলী (ক্রিকেটার)",
+      "name_bn": "ইয়াসির আলী",
       "gender": "men",
       "formats": [
         "Test",
@@ -3262,7 +3262,7 @@
     {
       "id": "zahid-razzak",
       "name": "Zahid Razzak",
-      "name_bn": "জাহিদ রাজ্জাক (ক্রিকেটার)",
+      "name_bn": "জাহিদ রাজ্জাক",
       "gender": "men",
       "formats": [
         "ODI"
@@ -3280,7 +3280,7 @@
     {
       "id": "zakir-hasan",
       "name": "Zakir Hasan",
-      "name_bn": "জাকির হাসান (ক্রিকেটার)",
+      "name_bn": "জাকির হাসান",
       "gender": "men",
       "formats": [
         "ODI"
@@ -3298,7 +3298,7 @@
     {
       "id": "zakir-hasan-2",
       "name": "Zakir Hasan",
-      "name_bn": "জাকির হাসান (ক্রিকেটার)",
+      "name_bn": "জাকির হাসান",
       "gender": "men",
       "formats": [
         "Test",
@@ -3318,7 +3318,7 @@
     {
       "id": "zakir-hossain",
       "name": "Zakir Hossain",
-      "name_bn": "জাকির হুসেইন (ক্রিকেটার)",
+      "name_bn": "জাকির হুসেইন",
       "gender": "men",
       "formats": [
         "ODI"
@@ -3336,7 +3336,7 @@
     {
       "id": "ziaur-rahman",
       "name": "Ziaur Rahman",
-      "name_bn": "জিয়াউর রহমান (ক্রিকেটার)",
+      "name_bn": "জিয়াউর রহমান",
       "gender": "men",
       "formats": [
         "Test",

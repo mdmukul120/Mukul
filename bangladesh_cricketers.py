@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+বাংলাদেশ জাতীয় ক্রিকেট দলের (পুরুষ ও নারী) সকল আন্তর্জাতিক খেলোয়াড়ের
+নাম, বাংলা নাম, ছবি ও প্রোফাইল-লিংক এক জায়গায় JSON আকারে সংগ্রহ করে।
+
+সূত্র: English Wikipedia (ক্যাটাগরি + পেজ ইমেজ) এবং Wikidata / Wikimedia Commons।
+
+আউটপুট:
+  output/bangladesh_cricketers.json   -> সম্পূর্ণ ডেটাসেট
+  output/bangladesh_cricketers.html   -> ছবিসহ গ্যালারি প্রিভিউ
+
+চালানোর নিয়ম:
+  python bangladesh_cricketers.py
+"""
+
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+ENWIKI_API = "https://en.wikipedia.org/w/api.php"
+WIKIDATA_API = "https://www.wikidata.org/w/api.php"
+COMMONS_FILE_PATH = "https://commons.wikimedia.org/wiki/Special:FilePath/"
+
+USER_AGENT = (
+    "MukulCricketDataset/1.0 "
+    "(https://github.com/mdmukul120/Mukul; Bangladesh cricket players dataset) "
+    "python-urllib/3"
+)
+
+OUT_DIR = "output"
+JSON_PATH = os.path.join(OUT_DIR, "bangladesh_cricketers.json")
+HTML_PATH = os.path.join(OUT_DIR, "bangladesh_cricketers.html")
+
+# (gender, format, wikipedia category)
+CATEGORIES = [
+    ("men", "Test", "Category:Bangladesh Test cricketers"),
+    ("men", "ODI", "Category:Bangladesh One Day International cricketers"),
+    ("men", "T20I", "Category:Bangladesh Twenty20 International cricketers"),
+    ("women", "ODI", "Category:Bangladesh women One Day International cricketers"),
+    ("women", "T20I", "Category:Bangladesh women Twenty20 International cricketers"),
+]
+
+FORMAT_ORDER = {"Test": 0, "ODI": 1, "T20I": 2}
+
+
+# --------------------------------------------------------------------------- #
+# HTTP helpers
+# --------------------------------------------------------------------------- #
+def http_json(url, params=None, retries=5):
+    if params is not None:
+        url = url + "?" + urllib.parse.urlencode(params)
+
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    last_error = None
+
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            last_error = exc
+            time.sleep(2 * (attempt + 1))
+
+    raise RuntimeError("Failed to fetch {}: {}".format(url, last_error))
+
+
+def chunked(seq, size):
+    for i in range(0, len(seq), size):
+        yield seq[i : i + size]
+
+
+# --------------------------------------------------------------------------- #
+# 1. ক্যাটাগরি থেকে খেলোয়াড়ের নাম
+# --------------------------------------------------------------------------- #
+def category_members(category):
+    titles, cont = [], {}
+
+    while True:
+        params = {
+            "action": "query",
+            "list": "categorymembers",
+            "cmtitle": category,
+            "cmlimit": "500",
+            "cmtype": "page",
+            "cmprop": "title",
+            "format": "json",
+            "formatversion": "2",
+        }
+        params.update(cont)
+        data = http_json(ENWIKI_API, params)
+
+        for member in data.get("query", {}).get("categorymembers", []):
+            title = member["title"]
+            if title.startswith("List of "):
+                continue
+            titles.append(title)
+
+        if "continue" in data:
+            cont = data["continue"]
+        else:
+            break
+
+    return titles
+
+
+# --------------------------------------------------------------------------- #
+# 2. প্রতিটি পেজের ছবি, বাংলা নাম, উইকিডেটা আইডি
+# --------------------------------------------------------------------------- #
+def page_details(titles):
+    info = {}
+
+    for group in chunked(titles, 50):
+        params = {
+            "action": "query",
+            "prop": "pageimages|pageprops|langlinks|info",
+            "piprop": "thumbnail|original",
+            "pithumbsize": "640",
+            "ppprop": "wikibase_item",
+            "lllang": "bn",
+            "lllimit": "500",
+            "inprop": "url",
+            "redirects": "1",
+            "titles": "|".join(group),
+            "format": "json",
+            "formatversion": "2",
+        }
+        data = http_json(ENWIKI_API, params)
+        query = data.get("query", {})
+
+        alias = {}
+        for item in query.get("normalized", []):
+            alias[item["to"]] = item["from"]
+        for item in query.get("redirects", []):
+            alias[item["to"]] = item["from"]
+
+        for page in query.get("pages", []):
+            title = page.get("title")
+            info[title] = page
+            if title in alias:
+                info[alias[title]] = page
+
+    return info
+
+
+def clean_name(title):
+    return re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+
+
+def slugify(text):
+    text = clean_name(text)
+    text = unicodedata.normalize("NFKD", text)
+    text = text.encode("ascii", "ignore").decode("ascii")
+    text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
+    return text or "player"
+
+
+def commons_url(filename, width=None):
+    url = COMMONS_FILE_PATH + urllib.parse.quote(filename.replace(" ", "_"))
+    if width:
+        url += "?width={}".format(width)
+    return url
+
+
+# --------------------------------------------------------------------------- #
+# 3. যাদের পেজে ছবি নেই, তাদের Wikidata P18 (ছবি) থেকে নেওয়া
+# --------------------------------------------------------------------------- #
+def fetch_wikidata_images(qids):
+    images = {}
+
+    for group in chunked(sorted(qids), 45):
+        params = {
+            "action": "wbgetentities",
+            "ids": "|".join(group),
+            "props": "claims",
+            "format": "json",
+        }
+        try:
+            data = http_json(WIKIDATA_API, params)
+        except RuntimeError as exc:
+            print("  ! Wikidata batch skipped:", exc)
+            continue
+
+        for qid, entity in data.get("entities", {}).items():
+            claims = (entity.get("claims") or {}).get("P18") or []
+            if not claims:
+                continue
+            snak = claims[0].get("mainsnak", {})
+            filename = (snak.get("datavalue") or {}).get("value")
+            if filename:
+                images[qid] = filename
+
+    return images
+
+
+# --------------------------------------------------------------------------- #
+# 4. ডেটাসেট তৈরি
+# --------------------------------------------------------------------------- #
+def build_dataset():
+    print("→ ক্যাটাগরি থেকে খেলোয়াড়ের তালিকা আনা হচ্ছে...")
+    members = {}
+    for gender, fmt, category in CATEGORIES:
+        titles = category_members(category)
+        print("   {:<52} {:>3} জন".format(category.replace("Category:", ""), len(titles)))
+        for title in titles:
+            entry = members.setdefault(title, {"gender": gender, "formats": set()})
+            entry["formats"].add(fmt)
+            if gender == "women":
+                entry["gender"] = "women"
+
+    all_titles = sorted(members)
+    print("→ মোট অনন্য খেলোয়াড়: {}".format(len(all_titles)))
+
+    print("→ ছবি ও প্রোফাইল তথ্য আনা হচ্ছে...")
+    details = page_details(all_titles)
+
+    players, missing_image = [], []
+    seen_ids = {}
+
+    for title in all_titles:
+        page = details.get(title)
+        gender = members[title]["gender"]
+        formats = sorted(members[title]["formats"], key=lambda f: FORMAT_ORDER.get(f, 9))
+
+        if not page or page.get("missing"):
+            players.append(
+                {
+                    "id": slugify(clean_name(title)),
+                    "name": clean_name(title),
+                    "name_bn": None,
+                    "gender": gender,
+                    "formats": formats,
+                    "image": None,
+                    "image_original": None,
+                    "image_page": None,
+                    "wikipedia": "https://en.wikipedia.org/wiki/"
+                    + urllib.parse.quote(title.replace(" ", "_")),
+                    "wikidata": None,
+                    "page_title": title,
+                }
+            )
+            continue
+
+        name_bn = None
+        for langlink in page.get("langlinks", []):
+            if langlink.get("lang") == "bn":
+                name_bn = langlink.get("title")
+                break
+
+        thumbnail = (page.get("thumbnail") or {}).get("source")
+        original = (page.get("original") or {}).get("source")
+        image_file = page.get("pageimage")
+
+        if not thumbnail and image_file:
+            thumbnail = commons_url(image_file, width=640)
+        if not original and image_file:
+            original = commons_url(image_file)
+
+        if not thumbnail:
+            image_file = None
+
+        qid = (page.get("pageprops") or {}).get("wikibase_item")
+        if not thumbnail and qid:
+            missing_image.append(qid)
+
+        base_id = slugify(clean_name(title))
+        seen_ids[base_id] = seen_ids.get(base_id, 0) + 1
+        player_id = base_id if seen_ids[base_id] == 1 else "{}-{}".format(base_id, seen_ids[base_id])
+
+        players.append(
+            {
+                "id": player_id,
+                "name": clean_name(title),
+                "name_bn": name_bn,
+                "gender": gender,
+                "formats": formats,
+                "image": thumbnail,
+                "image_original": original,
+                "image_page": (
+                    "https://commons.wikimedia.org/wiki/File:"
+                    + urllib.parse.quote(image_file.replace(" ", "_"))
+                    if image_file
+                    else None
+                ),
+                "wikipedia": page.get("fullurl")
+                or "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
+                "wikidata": "https://www.wikidata.org/wiki/{}".format(qid) if qid else None,
+                "page_title": title,
+                "_qid": qid,
+            }
+        )
+
+    if missing_image:
+        print("→ {} জনের ছবি Wikidata (P18) থেকে খোঁজা হচ্ছে...".format(len(missing_image)))
+        p18 = fetch_wikidata_images(set(missing_image))
+        for player in players:
+            qid = player.get("_qid")
+            if not player["image"] and qid in p18:
+                filename = p18[qid]
+                player["image"] = commons_url(filename, width=640)
+                player["image_original"] = commons_url(filename)
+                player["image_page"] = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(
+                    filename.replace(" ", "_")
+                )
+
+    for player in players:
+        player.pop("_qid", None)
+
+    players.sort(key=lambda p: (0 if p["gender"] == "men" else 1, p["name"].lower()))
+
+    men = sum(1 for p in players if p["gender"] == "men")
+    women = len(players) - men
+    with_image = sum(1 for p in players if p["image"])
+
+    return {
+        "meta": {
+            "title": "Bangladesh National Cricket Team Players",
+            "title_bn": "বাংলাদেশ জাতীয় ক্রিকেট দলের খেলোয়াড় তালিকা",
+            "description": (
+                "All cricketers who have represented Bangladesh in men's Test / ODI / T20I "
+                "and women's ODI / T20I matches, with names, photos and profile links."
+            ),
+            "description_bn": (
+                "পুরুষদের টেস্ট, ওয়ানডে ও টি-টোয়েন্টি এবং নারীদের ওয়ানডে ও টি-টোয়েন্টি "
+                "খেলা বাংলাদেশের সকল আন্তর্জাতিক ক্রিকেটারের নাম, ছবি ও প্রোফাইল লিংক।"
+            ),
+            "sources": [
+                "https://en.wikipedia.org/wiki/Category:Bangladesh_Test_cricketers",
+                "https://en.wikipedia.org/wiki/Category:Bangladesh_One_Day_International_cricketers",
+                "https://en.wikipedia.org/wiki/Category:Bangladesh_Twenty20_International_cricketers",
+                "https://en.wikipedia.org/wiki/Category:Bangladesh_women_One_Day_International_cricketers",
+                "https://en.wikipedia.org/wiki/Category:Bangladesh_women_Twenty20_International_cricketers",
+                "https://www.wikidata.org",
+                "https://commons.wikimedia.org",
+            ],
+            "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "count": {
+                "total": len(players),
+                "men": men,
+                "women": women,
+                "with_image": with_image,
+                "without_image": len(players) - with_image,
+            },
+            "license_note": (
+                "Player photos are hosted on Wikimedia Commons under their respective free "
+                "licenses; attribution is available on each image_page."
+            ),
+            "generator": "https://github.com/mdmukul120/Mukul/blob/main/bangladesh_cricketers.py",
+        },
+        "players": players,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# 5. গ্যালারি HTML (প্রিভিউ)
+# --------------------------------------------------------------------------- #
+HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাংলাদেশ ক্রিকেটার — নাম ও ছবি</title>
+<style>
+  :root {{ --bg:#0b1220; --card:#121c2e; --line:#22304a; --txt:#e8eef7; --muted:#8aa0bd; --accent:#84cc16; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:var(--bg); color:var(--txt); font-family:system-ui,"Noto Sans Bengali",Segoe UI,Roboto,sans-serif; }}
+  header {{ padding:28px 20px 16px; text-align:center; border-bottom:1px solid var(--line);
+            background:radial-gradient(900px 220px at 50% -40%, rgba(132,204,22,.22), transparent); }}
+  h1 {{ margin:0 0 6px; font-size:clamp(20px,3vw,30px); }}
+  h1 span {{ color:var(--accent); }}
+  p.sub {{ margin:0; color:var(--muted); font-size:14px; }}
+  .stats {{ margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-size:13px; }}
+  .stat {{ background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; }}
+  .stat b {{ color:var(--accent); }}
+  .toolbar {{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding:16px 20px; position:sticky; top:0;
+              background:rgba(11,18,32,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); z-index:5; }}
+  input[type=search] {{ width:min(360px,90vw); padding:10px 14px; border-radius:10px; border:1px solid var(--line);
+                        background:var(--card); color:var(--txt); outline:none; }}
+  input[type=search]:focus {{ border-color:var(--accent); }}
+  button {{ padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--card);
+            color:var(--txt); cursor:pointer; font-size:13px; }}
+  button.on {{ background:var(--accent); color:#0b1220; border-color:var(--accent); font-weight:700; }}
+  main {{ padding:22px; max-width:1400px; margin:0 auto; }}
+  .grid {{ display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }}
+  .card {{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+           transition:transform .15s, border-color .15s; }}
+  .card:hover {{ transform:translateY(-3px); border-color:var(--accent); }}
+  .ph {{ aspect-ratio:1/1; background:linear-gradient(160deg,#1a2740,#0f1828); display:flex;
+         align-items:center; justify-content:center; overflow:hidden; }}
+  .ph img {{ width:100%; height:100%; object-fit:cover; display:block; }}
+  .ph .initials {{ font-size:42px; font-weight:800; color:#2c3f5e; }}
+  .body {{ padding:10px 12px 13px; }}
+  .nm {{ font-weight:700; font-size:14px; line-height:1.25; }}
+  .bn {{ color:var(--muted); font-size:12px; margin-top:3px; min-height:16px; }}
+  .tags {{ margin-top:8px; display:flex; gap:5px; flex-wrap:wrap; }}
+  .tag {{ font-size:10px; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }}
+  .tag.w {{ border-color:#7c3aed55; color:#c4b5fd; }}
+  .tag.m {{ border-color:#84cc1655; color:#bef264; }}
+  .links {{ margin-top:9px; display:flex; gap:10px; font-size:11px; }}
+  .links a {{ color:var(--accent); text-decoration:none; }}
+  .links a:hover {{ text-decoration:underline; }}
+  footer {{ text-align:center; color:var(--muted); font-size:12px; padding:26px 16px 40px; }}
+  .empty {{ text-align:center; color:var(--muted); padding:40px; }}
+</style>
+</head>
+<body>
+<header>
+  <h1>বাংলাদেশ <span>ক্রিকেটার</span> — নাম, ছবি ও তথ্য</h1>
+  <p class="sub">পুরুষ (টেস্ট / ওয়ানডে / টি-টোয়েন্টি) ও নারী (ওয়ানডে / টি-টোয়েন্টি) দলের সকল আন্তর্জাতিক ক্রিকেটার</p>
+  <div class="stats">
+    <div class="stat">মোট <b>{total}</b> জন</div>
+    <div class="stat">পুরুষ <b>{men}</b></div>
+    <div class="stat">নারী <b>{women}</b></div>
+    <div class="stat">ছবি আছে <b>{with_image}</b></div>
+  </div>
+</header>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="নাম দিয়ে খুঁজুন... (যেমন: Shakib / সাকিব)">
+  <button class="on" data-f="all">সবাই</button>
+  <button data-f="men">পুরুষ</button>
+  <button data-f="women">নারী</button>
+</div>
+<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>কোনো খেলোয়াড় পাওয়া যায়নি।</div></main>
+<footer>ডেটা: Wikipedia ও Wikimedia Commons · শেষ আপডেট: {generated_at} · <a href="bangladesh_cricketers.json" style="color:var(--accent)">JSON ডেটাসেট</a></footer>
+<script>
+const PLAYERS = {players_json};
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+const q = document.getElementById('q');
+let filter = 'all';
+
+function initials(name) {{
+  return name.split(/\\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+}}
+function esc(s) {{
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+}}
+function render() {{
+  const term = q.value.trim().toLowerCase();
+  const list = PLAYERS.filter(p => {{
+    if (filter !== 'all' && p.gender !== filter) return false;
+    if (!term) return true;
+    return (p.name + ' ' + (p.name_bn || '') + ' ' + p.page_title).toLowerCase().includes(term);
+  }});
+  grid.innerHTML = list.map(p => `
+    <article class="card">
+      <div class="ph">${{p.image
+        ? `<img loading="lazy" src="${{esc(p.image)}}" alt="${{esc(p.name)}}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{{className:'initials',textContent:'${{esc(initials(p.name))}}'}}))">`
+        : `<div class="initials">${{esc(initials(p.name))}}</div>`}}</div>
+      <div class="body">
+        <div class="nm">${{esc(p.name)}}</div>
+        <div class="bn">${{esc(p.name_bn || '')}}</div>
+        <div class="tags">
+          ${{p.formats.map(f => `<span class="tag">${{esc(f)}}</span>`).join('')}}
+          <span class="tag ${{p.gender === 'women' ? 'w' : 'm'}}">${{p.gender === 'women' ? 'নারী' : 'পুরুষ'}}</span>
+        </div>
+        <div class="links">
+          <a href="${{esc(p.wikipedia)}}" target="_blank" rel="noopener">Wikipedia</a>
+          ${{p.wikidata ? `<a href="${{esc(p.wikidata)}}" target="_blank" rel="noopener">Wikidata</a>` : ''}}
+        </div>
+      </div>
+    </article>`).join('');
+  empty.hidden = list.length !== 0;
+}}
+document.querySelectorAll('button[data-f]').forEach(btn => {{
+  btn.addEventListener('click', () => {{
+    filter = btn.dataset.f;
+    document.querySelectorAll('button[data-f]').forEach(b => b.classList.toggle('on', b === btn));
+    render();
+  }});
+}});
+q.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
+"""
+
+
+def build_html(dataset):
+    meta = dataset["meta"]
+    players_json = json.dumps(dataset["players"], ensure_ascii=False, separators=(",", ":"))
+
+    html = HTML_TEMPLATE.format(
+        total=meta["count"]["total"],
+        men=meta["count"]["men"],
+        women=meta["count"]["women"],
+        with_image=meta["count"]["with_image"],
+        generated_at=meta["generated_at"],
+        players_json=players_json,
+    )
+    return html
+
+
+# --------------------------------------------------------------------------- #
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+
+    dataset = build_dataset()
+
+    with open(JSON_PATH, "w", encoding="utf-8") as fh:
+        json.dump(dataset, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    with open(HTML_PATH, "w", encoding="utf-8") as fh:
+        fh.write(build_html(dataset))
+
+    count = dataset["meta"]["count"]
+    print("\n✅ সম্পন্ন!")
+    print("   মোট খেলোয়াড় : {}".format(count["total"]))
+    print("   পুরুষ        : {}".format(count["men"]))
+    print("   নারী         : {}".format(count["women"]))
+    print("   ছবি সহ       : {}".format(count["with_image"]))
+    print("   JSON         : {}".format(JSON_PATH))
+    print("   HTML গ্যালারি: {}".format(HTML_PATH))
+
+
+if __name__ == "__main__":
+    main()

@@ -54,16 +54,21 @@ FORMAT_ORDER = {"Test": 0, "ODI": 1, "T20I": 2}
 # --------------------------------------------------------------------------- #
 # HTTP helpers
 # --------------------------------------------------------------------------- #
-def http_json(url, params=None, retries=5):
+def http_json(url, params=None, payload=None, retries=5):
     if params is not None:
         url = url + "?" + urllib.parse.urlencode(params)
 
+    body = None
     headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if payload is not None:
+        body = urllib.parse.urlencode(payload, doseq=True).encode("utf-8")
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+
     last_error = None
 
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers=headers)
+            req = urllib.request.Request(url, data=body, headers=headers)
             with urllib.request.urlopen(req, timeout=90) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except Exception as exc:  # noqa: BLE001
@@ -151,8 +156,103 @@ def page_details(titles):
     return info
 
 
+BANGLADESH = "বাংলাদেশ"
+
+
 def clean_name(title):
     return re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+
+
+BN_WORDS = {
+    "abdul": "আব্দুল", "abdur": "আব্দুর", "abu": "আবু", "afif": "আফিফ",
+    "aftab": "আফতাব", "ahmed": "আহমেদ", "akter": "আক্তার", "ali": "আলী",
+    "al": "আল", "aminul": "আমিনুল", "amit": "অমিত", "anamul": "আনামুল",
+    "arafat": "আরাফাত", "ashraful": "আশরাফুল", "ayesha": "আয়েশা",
+    "azmin": "আযমিন", "fargana": "ফারগানা", "fahima": "ফাহিমা",
+    "hamin": "হামিন", "hasan": "হাসান", "hasanul": "হাসানুল",
+    "haque": "হক", "hossain": "হোসেন", "imrul": "ইমরুল", "iqbal": "ইকবাল",
+    "islam": "ইসলাম", "jaker": "জাকের", "jahanara": "জাহানারা",
+    "jubair": "জুবায়ের", "kamrul": "কামরুল", "kapali": "কাপালী",
+    "khan": "খান", "khatun": "খাতুন", "khaled": "খালেদ", "lata": "লতা",
+    "litton": "লিটন", "mahmud": "মাহমুদ", "mahmudullah": "মাহমুদুল্লাহ",
+    "marufa": "মারুফা", "mashrafe": "মাশরাফি", "mehidy": "মেহেদী",
+    "mina": "মিনা", "mithun": "মিথুন", "mohammad": "মোহাম্মদ",
+    "mohammed": "মোহাম্মদ", "mominul": "মমিনুল", "moni": "মণি",
+    "mosaddek": "মোসাদ্দেক", "mushfiqur": "মুশফিকুর", "mustafizur": "মুস্তাফিজুর",
+    "naeem": "নাঈম", "nahid": "নাহিদ", "nahida": "নাহিদা",
+    "najmul": "নাজমুল", "nasir": "নাসির", "nasum": "নাসুম",
+    "nazmul": "নাজমুল", "nigina": "নিগিনা", "nurul": "নূরুল",
+    "parvin": "পারভীন", "panna": "পন্না", "rabeya": "রাবেয়া",
+    "rafique": "রফিক", "rahim": "রহিম", "rahman": "রহমান",
+    "rana": "রানা", "rasel": "রাসেল", "ritu": "রিতু", "rob": "রব",
+    "rubel": "রুবেল", "rumana": "রুমানা", "sabbir": "সাব্বির",
+    "saif": "সাইফ", "saifuddin": "সাইফুদ্দিন", "sajidul": "সাজিদুল",
+    "salma": "সালমা", "samiur": "সামিউর", "sarkar": "সরকার",
+    "shafiul": "শফিউল", "shahadat": "শাহাদাত", "shahid": "শাহিদ",
+    "shahriar": "শাহরিয়ার", "shakib": "সাকিব", "shanto": "শান্ত",
+    "sharmin": "শারমিন", "siddique": "সিদ্দিকী", "sohana": "সোহানা",
+    "soumya": "সৌম্য", "sultana": "সুলতানা", "sumaiya": "সুমাইয়া",
+    "tamim": "তামিম", "taijul": "তাইজুল", "taskin": "তাসকিন",
+    "tanzid": "তানজিদ", "tanzim": "তানজিম", "towhid": "তৌহিদ",
+    "yasin": "ইয়াসিন", "zakir": "জাকির", "ziaur": "জিয়াউর",
+    "zunaed": "জুনায়েদ", "miraz": "মিরাজ", "akram": "আকরাম",
+    "enamul": "এনামুল", "faisal": "ফয়সাল", "farhad": "ফরহাদ",
+    "habibul": "হাবিবুল", "hafizur": "হাফিজুর", "hamidul": "হামিদুল",
+    "hasibul": "হাসিবুল", "junaid": "জুনাইদ", "kazi": "কাজী",
+    "khaleda": "খালেদা", "manjural": "মঞ্জুরুল", "mehrab": "মেহরাব",
+    "muktar": "মুক্তার", "munim": "মুনিম", "nazimuddin": "নাজিমউদ্দিন",
+    "nazmus": "নাজমুস", "neyamur": "নিয়ামুর", "nur": "নূর",
+    "rakibul": "রাকিবুল", "raqibul": "রাকিবুল", "robiul": "রবিউল",
+    "rony": "রনি", "rumman": "রুম্মান", "sanzumul": "সানজুমুল",
+    "shahidul": "শাহিদুল", "shamim": "শামিম", "shamsur": "শামসুর",
+    "shohidul": "শহিদুল", "shoriful": "শরিফুল", "shuvagata": "শুভাগত",
+    "suhrawadi": "সোহরাওয়ার্দী", "syed": "সৈয়দ", "talha": "তালহা",
+    "tanbir": "তানবীর", "tanvir": "তানভীর", "tapash": "তপশ",
+    "tareq": "তারেক", "tushar": "তুষার", "wahidul": "ওয়াহিদুল",
+    "yasir": "ইয়াসির", "zahid": "জাহিদ", "zia": "জিয়া",
+    "javed": "জাভেদ", "omar": "ওমর", "mohammad.": "মোহাম্মদ",
+    "moniruzzaman": "মনিরুজ্জামান", "golam": "গোলাম", "faruk": "ফারুক",
+    "faruque": "ফারুক", "athar": "আথার", "razzak": "রাজ্জাক",
+    "abedin": "আবেদীন", "hoque": "হক", "rumana": "রুমানা",
+    "sobhana": "সোহানা", "mostary": "মোস্তারি", "murshida": "মুর্শিদা",
+    "sanjida": "সানজিদা", "shorna": "শর্না", "sharmin": "শারমিন",
+    "sumaiya": "সুমাইয়া", "fariha": "ফারিহা", "trisna": "ত্রিসনা",
+    "nishita": "নিশিতা", "dilara": "দিলারা", "jannatul": "জান্নাতুল",
+    "ferdus": "ফেরদৌস", "khadija": "খাদিজা", "kubra": "কুবরা",
+    "shaila": "শাইলা", "sharmin": "শারমিন", "tithy": "তিথি",
+    "nuzhat": "নুজহাত", "tasnia": "তাসনিয়া", "ishma": "ইশমা",
+    "tanjim": "তানজিম", "yesmin": "ইয়াসমিন", "shathira": "শাথিরা",
+    "jakir": "জাকির", "ayasha": "আয়েশা", "suraiya": "সুরাইয়া",
+    "azmin": "আযমিন", "shohely": "সোহেলী", "tazia": "তাজিয়া",
+    "chamely": "চামেলি", "shahanaz": "শাহানাজ", "sabikun": "সাবিকুন",
+    "nahar": "নাহার", "nehar": "নেহার", "puja": "পূজা",
+    "chakraborty": "চক্রবর্তী", "habiba": "হাবিবা", "lily": "লিলি",
+    "rani": "রানী", "shathi": "শাথী", "shorifa": "শরিফা",
+    "sultana": "সুলতানা", "akhter": "আখতার", "rubya": "রুবিয়া",
+    "haider": "হায়দার", "shaila": "শাইলা", "sharmin": "শারমিন",
+}
+
+
+def transcribe_bn(name, gender="men"):
+    """বাংলা উইকি আর্টিকেল না থাকলে নামের বাংলা প্রতিলিপি।"""
+    parts = re.split(r"[\s\-]+", name)
+    out = []
+    unknown = 0
+    for part in parts:
+        key = re.sub(r"[^a-zA-Z]", "", part).lower()
+        if not key:
+            continue
+        if key in BN_WORDS:
+            out.append(BN_WORDS[key])
+        else:
+            out.append(part)
+            unknown += 1
+
+    base = " ".join(out)
+    if unknown == len(parts):
+        base = name
+    descriptor = "মহিলা ক্রিকেটার" if gender == "women" else "ক্রিকেটার"
+    return "{} ({}), {}".format(base, descriptor, BANGLADESH)
 
 
 def slugify(text):
@@ -202,6 +302,136 @@ def fetch_wikidata_images(qids):
 
 
 # --------------------------------------------------------------------------- #
+# 3b. ESPNcricinfo: প্রোফাইল লিংক ও ছবি
+# --------------------------------------------------------------------------- #
+CRICINFO_PROFILE_RE = re.compile(
+    r"\[\[\s*([^\]|]+?)\s*(?:\|\s*[^\]]+?)?\s*\]\].*?"
+    r"espncricinfo\.com/(?:cricketers?|player|ci/content/player)/([a-z0-9-]+?)"
+    r"(?:\?[^\s|\]]*)?[\s|]",
+    re.IGNORECASE | re.DOTALL,
+)
+
+CRICINFO_GENERIC_IDS = {"search", "index", "bangladesh", "records", "team", "archive"}
+
+LIST_PAGES = {
+    "men": [
+        "List of Bangladesh Test cricketers",
+        "List of Bangladesh ODI cricketers",
+        "List of Bangladesh Twenty20 International cricketers",
+    ],
+    "women": [
+        "List of Bangladesh women ODI cricketers",
+        "List of Bangladesh women Twenty20 International cricketers",
+    ],
+}
+
+
+def normalize_name(name):
+    name = re.sub(r"\([^)]*\)", " ", name)
+    name = re.sub(r"[^a-z ]+", " ", name.lower())
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def is_valid_cricinfo_id(profile_id):
+    return (
+        profile_id
+        and profile_id not in CRICINFO_GENERIC_IDS
+        and re.search(r"[a-z]", profile_id)
+        and ("-" in profile_id or re.search(r"\d", profile_id) or len(profile_id) > 4)
+    )
+
+
+def fetch_list_page_links(page_title):
+    """List পেজের wikitext থেকে {normalized name: cricinfo url}।"""
+    data = http_json(
+        ENWIKI_API,
+        {
+            "action": "parse",
+            "page": page_title,
+            "prop": "wikitext",
+            "format": "json",
+            "formatversion": "2",
+            "redirects": "1",
+        },
+    )
+    wikitext = data.get("parse", {}).get("wikitext", "")
+    links = {}
+
+    # ব্লক = "|-" দিয়ে আলাদা করা টেবিল সারি
+    for row in re.split(r"\n\s*\|-", wikitext):
+        if "espncricinfo.com" not in row:
+            continue
+
+        names = re.findall(r"\[\[\s*([^\]|]+?)\s*(?:\||\]\])", row)
+        profile = re.search(
+            r"espncricinfo\.com/(?:cricketers?|player|ci/content/player)/([a-z0-9-]+)",
+            row,
+            re.IGNORECASE,
+        )
+        if not names or not profile:
+            continue
+        profile_id = profile.group(1).rstrip("/").lower()
+        if not is_valid_cricinfo_id(profile_id):
+            continue
+
+        url = "https://www.espncricinfo.com/cricketer/{}".format(profile_id)
+        links.setdefault(normalize_name(names[0]), url)
+        if len(names) > 1:
+            links.setdefault(normalize_name(names[-1]), url)
+    return links
+
+
+def add_cricinfo_links(players):
+    links = {}
+    for gender, pages in LIST_PAGES.items():
+        for page_title in pages:
+            try:
+                found = fetch_list_page_links(page_title)
+            except RuntimeError as exc:
+                print("  ! {} skipped: {}".format(page_title, exc))
+                continue
+            links.update(found)
+            print("   {:<58} {:>3} লিংক".format(page_title, len(found)))
+
+    matched = 0
+    for player in players:
+        url = links.get(normalize_name(player["name"]))
+        if not url:
+            url = links.get(normalize_name(player["page_title"]))
+        if url:
+            player["cricinfo"] = url
+            matched += 1
+    print("→ ESPNcricinfo লিংক পাওয়া গেছে: {}/{}".format(matched, len(players)))
+
+
+def add_cricinfo_images(players):
+    """ESPNcricinfo প্রোফাইল পেজের og:image।"""
+    for player in players:
+        url = player.get("cricinfo")
+        if not url:
+            continue
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                html = resp.read().decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001
+            continue
+
+        match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html)
+        if not match:
+            match = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html)
+        if not match:
+            continue
+        image = match.group(1)
+        if image.startswith("//"):
+            image = "https:" + image
+        if "espncricinfo" in image or "cricinfo" in image:
+            player["image"] = image
+            player["image_original"] = image
+            player["image_source"] = "ESPNcricinfo"
+
+
+# --------------------------------------------------------------------------- #
 # 4. ডেটাসেট তৈরি
 # --------------------------------------------------------------------------- #
 def build_dataset():
@@ -244,16 +474,18 @@ def build_dataset():
                     "wikipedia": "https://en.wikipedia.org/wiki/"
                     + urllib.parse.quote(title.replace(" ", "_")),
                     "wikidata": None,
+                    "cricinfo": None,
                     "page_title": title,
                 }
             )
             continue
 
-        name_bn = None
+        bn_title = None
         for langlink in page.get("langlinks", []):
             if langlink.get("lang") == "bn":
-                name_bn = langlink.get("title")
+                bn_title = langlink.get("title")
                 break
+        name_bn = bn_title
 
         thumbnail = (page.get("thumbnail") or {}).get("source")
         original = (page.get("original") or {}).get("source")
@@ -293,6 +525,7 @@ def build_dataset():
                 "wikipedia": page.get("fullurl")
                 or "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_")),
                 "wikidata": "https://www.wikidata.org/wiki/{}".format(qid) if qid else None,
+                "cricinfo": None,
                 "page_title": title,
                 "_qid": qid,
             }
@@ -336,6 +569,22 @@ def build_dataset():
         for player in players:
             if not player["image"] and player["name_bn"] in bn_images:
                 player["image"] = bn_images[player["name_bn"]]
+
+    print("→ ESPNcricinfo প্রোফাইল লিংক যোগ হচ্ছে...")
+    add_cricinfo_links(players)
+
+    # বাংলা উইকি আর্টিকেল না থাকলে প্রতিলিপি + বাংলা বর্ণনা
+    for player in players:
+        if player.get("name_bn"):
+            player["name_bn_source"] = "bn.wikipedia"
+        else:
+            player["name_bn"] = transcribe_bn(player["name"], player["gender"])
+            player["name_bn_source"] = "transliteration"
+
+    remaining = [p for p in players if not p["image"]]
+    if remaining:
+        print("→ {} জনের ছবি ESPNcricinfo থেকে খোঁজা হচ্ছে...".format(len(remaining)))
+        add_cricinfo_images(remaining)
 
     for player in players:
         player.pop("_qid", None)

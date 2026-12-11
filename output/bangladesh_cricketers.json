@@ -15,7 +15,7 @@
       "https://www.espncricinfo.com",
       "https://bn.wikipedia.org"
     ],
-    "generated_at": "2026-12-11T18:02:30Z",
+    "generated_at": "2026-12-11T18:04:42Z",
     "count": {
       "total": 223,
       "men": 175,
@@ -1242,7 +1242,7 @@
     {
       "id": "mahfijul-islam",
       "name": "Mahfijul Islam",
-      "name_bn": "মাহফিজুল ইসলাম (ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "মাহফিজুল ইসলাম",
       "gender": "men",
       "formats": [
         "Test"
@@ -2553,7 +2553,7 @@
     {
       "id": "shadman-islam",
       "name": "Shadman Islam",
-      "name_bn": "শাদমান ইসলাম (ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "শাদমান ইসলাম",
       "gender": "men",
       "formats": [
         "Test"
@@ -3488,7 +3488,7 @@
     {
       "id": "habiba-islam",
       "name": "Habiba Islam",
-      "name_bn": "হাবিবা ইসলাম (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "হাবিবা ইসলাম",
       "gender": "women",
       "formats": [
         "T20I"
@@ -3695,7 +3695,7 @@
     {
       "id": "nishita-akter-nishi",
       "name": "Nishita Akter Nishi",
-      "name_bn": "নিশিতা আক্তার নিশি (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "নিশিতা আক্তার নিশি",
       "gender": "women",
       "formats": [
         "ODI"
@@ -3751,7 +3751,7 @@
     {
       "id": "puja-chakraborty",
       "name": "Puja Chakraborty",
-      "name_bn": "পূজা চক্রবর্তী (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "পূজা চক্রবর্তী",
       "gender": "women",
       "formats": [
         "T20I"
@@ -3769,7 +3769,7 @@
     {
       "id": "rabeya-khan",
       "name": "Rabeya Khan",
-      "name_bn": "রাবেয়া খান (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "রাবেয়া খান",
       "gender": "women",
       "formats": [
         "ODI",
@@ -4070,7 +4070,7 @@
     {
       "id": "shorifa-khatun",
       "name": "Shorifa Khatun",
-      "name_bn": "শরিফা খাতুন (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "শরিফা খাতুন",
       "gender": "women",
       "formats": [
         "T20I"
@@ -4126,7 +4126,7 @@
     {
       "id": "sultana-khatun",
       "name": "Sultana Khatun",
-      "name_bn": "সুলতানা খাতুন (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "সুলতানা খাতুন",
       "gender": "women",
       "formats": [
         "ODI",
@@ -4164,7 +4164,7 @@
     {
       "id": "sumaiya-akter",
       "name": "Sumaiya Akter",
-      "name_bn": "সুমাইয়া আক্তার (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "সুমাইয়া আক্তার",
       "gender": "women",
       "formats": [
         "ODI",
@@ -4202,7 +4202,7 @@
     {
       "id": "taj-nehar",
       "name": "Taj Nehar",
-      "name_bn": "তাজ নেহার (মহিলা ক্রিকেটার), বাংলাদেশ",
+      "name_bn": "তাজ নেহার",
       "gender": "women",
       "formats": [
         "T20I"

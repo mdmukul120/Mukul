@@ -495,6 +495,16 @@ def add_cricinfo_images(players):
         match = re.search(r'"imageId"\s*:\s*"([A-Za-z0-9_./-]+)"', html)
         if match and "default" not in match.group(1).lower():
             image = "https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_320/lsci/" + match.group(1)
+        if not image:
+            # পুরনো/নতুন পেজে সরাসরি প্লেয়ার ফটো URL
+            for cand in re.findall(
+                r'(https://img1\.hscicdn\.com/image/upload/[^"\'<> ]*?(?:PICTURES/CMS/\d+/\d+\.\d+\.(?:png|jpg)))',
+                html,
+            ):
+                if "logo" in cand.lower() or "flag" in cand.lower():
+                    continue
+                image = cand
+                break
 
         if not image:
             generic = re.search(
@@ -847,7 +857,12 @@ def build_dataset():
             "Wikimedia Commons" if player.get("image") else None
         )
 
+    # "নাম (ক্রিকেটার), বাংলাদেশ" স্টাইলে থাকলে শুধু নামটা রাখি
     for player in players:
+        bn = player.get("name_bn") or ""
+        match = re.match(r"^(.+?)\s*\((?:মহিলা )?ক্রিকেটার\),\s*বাংলাদেশ$", bn)
+        if match:
+            player["name_bn"] = match.group(1).strip()
         player.pop("_qid", None)
 
     players.sort(key=lambda p: (0 if p["gender"] == "men" else 1, p["name"].lower()))

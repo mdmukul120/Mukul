@@ -407,10 +407,6 @@ def add_cricinfo_links(players):
     print("→ ESPNcricinfo লিংক পাওয়া গেছে: {}/{}".format(matched, len(players)))
 
 
-CRICINFO_FETCH_LIMIT = 200
-CRICINFO_SKIP_LOGO = "default-player"
-
-
 CRICINFO_EXT_RE = re.compile(
     r"https?://(?:[a-z0-9-]+\.)*(?:espn)?cricinfo\.com/(?:cricketers?|player|ci/content/player)/([a-z0-9-]+)",
     re.IGNORECASE,
@@ -471,52 +467,6 @@ def add_cricinfo_links_from_extlinks(players):
                 break
 
     print("→ extlinks থেকে অতিরিক্ত cricinfo লিংক: {}".format(found))
-
-
-def add_cricinfo_images(players):
-    """ESPNcricinfo প্রোফাইল পেজের ভেতরের JSON থেকে খেলোয়াড়ের আসল ছবি।"""
-    done = 0
-    for player in players:
-        if done >= CRICINFO_FETCH_LIMIT:
-            break
-        url = player.get("cricinfo")
-        if not url or player.get("image"):
-            continue
-        done += 1
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                html = resp.read().decode("utf-8", "ignore")
-        except Exception:  # noqa: BLE001
-            continue
-
-        image = None
-        # Next.js-এর ভেতরের JSON-এ imageId
-        match = re.search(r'"imageId"\s*:\s*"([A-Za-z0-9_./-]+)"', html)
-        if match and "default" not in match.group(1).lower():
-            image = "https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_320/lsci/" + match.group(1)
-        if not image:
-            # পুরনো/নতুন পেজে সরাসরি প্লেয়ার ফটো URL
-            for cand in re.findall(
-                r'(https://img1\.hscicdn\.com/image/upload/[^"\'<> ]*?(?:PICTURES/CMS/\d+/\d+\.\d+\.(?:png|jpg)))',
-                html,
-            ):
-                if "logo" in cand.lower() or "flag" in cand.lower():
-                    continue
-                image = cand
-                break
-
-        if not image:
-            generic = re.search(
-                r'(https://img1\.hscicdn\.com/image/upload/[^"\']*PICTURES/CMS/\d+/\d+\.\d+\.png)', html
-            )
-            if generic:
-                image = generic.group(1)
-
-        if image:
-            player["image"] = image
-            player["image_original"] = image
-            player["image_source"] = "ESPNcricinfo"
 
 
 # --------------------------------------------------------------------------- #
@@ -674,6 +624,149 @@ def enrich_from_wikidata_sitelinks(players):
                 pending[qid]["image"] = thumb
                 found += 1
     print("   নতুন ছবি পাওয়া গেছে: {}".format(found))
+
+
+# --------------------------------------------------------------------------- #
+# 3d. মুক্ত-লাইসেন্স ছবির অতিরিক্ত সূত্র: Commons ক্যাটাগরি ও নিবন্ধের ছবি
+# --------------------------------------------------------------------------- #
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+BAD_IMAGE_WORDS = (
+    "logo", "flag", "map", "diagram", "chart", "graph", "icon", "signature",
+    "autograph", "stadium", "ground", "trophy", "cup", "team", "squad", "group",
+    "portrait_of", "plaque", "statue", "grave", "grave_", "headstone",
+)
+GOOD_IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def _looks_like_person_photo(filename, name_tokens):
+    low = filename.lower()
+    if not low.endswith(GOOD_IMAGE_EXT):
+        return False
+    if any(bad in low for bad in BAD_IMAGE_WORDS):
+        return False
+    # নামের অন্তত একটি অংশ ফাইলের নামে থাকলে
+    return any(token in low for token in name_tokens if len(token) > 3)
+
+
+def enrich_from_commons_categories(players):
+    """Wikidata-র commonswiki sitelink → Commons ক্যাটাগরির প্রথম উপযুক্ত ছবি।"""
+    pending = {}
+    for player in players:
+        if player.get("image") or not player.get("wikidata"):
+            continue
+        pending[player["wikidata"].rsplit("/", 1)[-1]] = player
+    if not pending:
+        return
+
+    print("→ {} জনের ছবি Commons ক্যাটাগরি থেকে খোঁজা হচ্ছে...".format(len(pending)))
+    categories = {}
+    for group in chunked(sorted(pending), 45):
+        try:
+            data = http_json(
+                WIKIDATA_API,
+                {
+                    "action": "wbgetentities",
+                    "ids": "|".join(group),
+                    "props": "sitelinks",
+                    "sitefilter": "commonswiki",
+                    "format": "json",
+                },
+            )
+        except RuntimeError:
+            continue
+        for qid, entity in data.get("entities", {}).items():
+            sitelink = (entity.get("sitelinks") or {}).get("commonswiki")
+            if sitelink:
+                categories[qid] = sitelink["title"]
+
+    found = 0
+    for qid, category in categories.items():
+        player = pending.get(qid)
+        if not player:
+            continue
+        tokens = [t.lower() for t in player["name"].split() if len(t) > 3]
+        try:
+            data = http_json(
+                COMMONS_API,
+                {
+                    "action": "query",
+                    "list": "categorymembers",
+                    "cmtitle": category if category.startswith("Category:") else "Category:" + category,
+                    "cmtype": "file",
+                    "cmlimit": "25",
+                    "cmprop": "title",
+                    "format": "json",
+                    "formatversion": "2",
+                },
+            )
+        except RuntimeError:
+            continue
+        for member in data.get("query", {}).get("categorymembers", []):
+            title = member["title"].replace("File:", "")
+            if not _looks_like_person_photo(title, tokens):
+                continue
+            player["image"] = commons_url(title, width=640)
+            player["image_original"] = commons_url(title)
+            player["image_page"] = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(
+                title.replace(" ", "_")
+            )
+            player["image_source"] = "Wikimedia Commons"
+            found += 1
+            break
+
+    print("   Commons ক্যাটাগরি থেকে নতুন ছবি: {}".format(found))
+
+
+def enrich_from_article_images(players):
+    """ইংরেজি নিবন্ধের ভেতরের ছবি থেকে খেলোয়াড়ের ছবি (মুক্ত লাইসেন্স)।"""
+    pending = [p for p in players if not p.get("image")]
+    if not pending:
+        return
+
+    print("→ {} জনের ছবি নিবন্ধের ভেতরের ফাইল থেকে খোঁজা হচ্ছে...".format(len(pending)))
+    found = 0
+    for group in chunked(pending, 25):
+        titles = [p["page_title"] for p in group]
+        try:
+            data = http_json(
+                ENWIKI_API,
+                {
+                    "action": "query",
+                    "prop": "images",
+                    "imlimit": "100",
+                    "titles": "|".join(titles),
+                    "redirects": "1",
+                    "format": "json",
+                    "formatversion": "2",
+                },
+            )
+        except RuntimeError:
+            continue
+
+        by_title = {}
+        for page in data.get("query", {}).get("pages", []):
+            by_title[page.get("title")] = page.get("images", [])
+        for normalized in data.get("query", {}).get("normalized", []):
+            by_title[normalized["from"]] = by_title.get(normalized["to"], [])
+        for redirect in data.get("query", {}).get("redirects", []):
+            by_title[redirect["from"]] = by_title.get(redirect["to"], [])
+
+        for player in group:
+            tokens = [t.lower() for t in player["name"].split() if len(t) > 3]
+            for img in by_title.get(player["page_title"], []):
+                filename = img["title"].replace("File:", "")
+                if not _looks_like_person_photo(filename, tokens):
+                    continue
+                player["image"] = commons_url(filename, width=640)
+                player["image_original"] = commons_url(filename)
+                player["image_page"] = "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(
+                    filename.replace(" ", "_")
+                )
+                player["image_source"] = "Wikimedia Commons"
+                found += 1
+                break
+
+    print("   নিবন্ধের ভেতরের ছবি থেকে নতুন: {}".format(found))
 
 
 # --------------------------------------------------------------------------- #
@@ -836,11 +929,8 @@ def build_dataset():
             player["name_bn_source"] = "transliteration"
 
     enrich_from_wikidata_sitelinks(players)
-
-    remaining = [p for p in players if not p["image"]]
-    if remaining:
-        print("→ {} জনের ছবি ESPNcricinfo থেকে খোঁজা হচ্ছে...".format(len(remaining)))
-        add_cricinfo_images(remaining)
+    enrich_from_commons_categories(players)
+    enrich_from_article_images(players)
 
     # ছবির অ্যাট্রিবিউশন পেজ (Wikimedia URL থেকে) সর্বদা পূরণ করা
     for player in players:

@@ -25,6 +25,15 @@ jobs:
       - name: Build Bangladesh cricketers dataset
         run: python bangladesh_cricketers.py
 
+      - name: Upload dataset artifact (backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: bangladesh-cricketers
+          path: |
+            output/bangladesh_cricketers.json
+            output/bangladesh_cricketers.html
+          if-no-files-found: warn
+
       - name: Commit JSON + gallery
         run: |
           git config --local user.email "action@github.com"

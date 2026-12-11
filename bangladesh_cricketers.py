@@ -228,6 +228,8 @@ BN_WORDS = {
     "nahar": "নাহার", "nehar": "নেহার", "puja": "পূজা",
     "chakraborty": "চক্রবর্তী", "habiba": "হাবিবা", "lily": "লিলি",
     "rani": "রানী", "shathi": "শাথী", "shorifa": "শরিফা",
+    "shadman": "শাদমান", "mahfijul": "মাহফিজুল", "nishi": "নিশি",
+    "taj": "তাজ", "habiba": "হাবিবা", "rabeya": "রাবেয়া",
     "sultana": "সুলতানা", "akhter": "আখতার", "rubya": "রুবিয়া",
     "haider": "হায়দার", "shaila": "শাইলা", "sharmin": "শারমিন",
 }
@@ -249,7 +251,8 @@ def transcribe_bn(name, gender="men"):
             unknown += 1
 
     base = " ".join(out)
-    if unknown == len(parts):
+    # কোনো অংশ অনুবাদ না হলে পুরো ইংরেজি নামই রাখা হয় (মিশ্র বর্ণমালা এড়াতে)
+    if unknown:
         base = name
     descriptor = "মহিলা ক্রিকেটার" if gender == "women" else "ক্রিকেটার"
     return "{} ({}), {}".format(base, descriptor, BANGLADESH)
@@ -370,11 +373,11 @@ def fetch_list_page_links(page_title):
         )
         if not names or not profile:
             continue
-        profile_id = profile.group(1).rstrip("/").lower()
+        profile_id = profile.group(1).split("?")[0].split("#")[0].strip("/").lower()
         if not is_valid_cricinfo_id(profile_id):
             continue
 
-        url = "https://www.espncricinfo.com/cricketer/{}".format(profile_id)
+        url = "https://www.espncricinfo.com/cricketers/{}".format(profile_id)
         links.setdefault(normalize_name(names[0]), url)
         if len(names) > 1:
             links.setdefault(normalize_name(names[-1]), url)
@@ -404,173 +407,30 @@ def add_cricinfo_links(players):
     print("→ ESPNcricinfo লিংক পাওয়া গেছে: {}/{}".format(matched, len(players)))
 
 
-def add_cricinfo_images(players):
-    """ESPNcricinfo প্রোফাইল পেজের og:image।"""
-    for player in players:
-        url = player.get("cricinfo")
-        if not url:
-            continue
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                html = resp.read().decode("utf-8", "ignore")
-        except Exception:  # noqa: BLE001
-            continue
-
-        match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', html)
-        if not match:
-            match = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', html)
-        if not match:
-            continue
-        image = match.group(1)
-        if image.startswith("//"):
-            image = "https:" + image
-        if "espncricinfo" in image or "cricinfo" in image:
-            player["image"] = image
-            player["image_original"] = image
-            player["image_source"] = "ESPNcricinfo"
+CRICINFO_FETCH_LIMIT = 200
+CRICINFO_SKIP_LOGO = "default-player"
 
 
-# --------------------------------------------------------------------------- #
-# 3c. ২য় পাস: বাংলা উইকি ক্যাটাগরি + Wikidata sitelinks
-# --------------------------------------------------------------------------- #
-BN_CATEGORIES = [
-    "বিষয়শ্রেণী:বাংলাদেশ জাতীয় ক্রিকেট দলের ক্রিকেটার",
-    "বিষয়শ্রেণী:বাংলাদেশের টেস্ট ক্রিকেটার",
-    "বিষয়শ্রেণী:বাংলাদেশের একদিনের আন্তর্জাতিক ক্রিকেটার",
-    "বিষয়শ্রেণী:বাংলাদেশের টুয়েন্টি২০ আন্তর্জাতিক ক্রিকেটার",
-    "বিষয়শ্রেণী:বাংলাদেশের নারী ক্রিকেটার",
-    "বিষয়শ্রেণী:বাংলাদেশী ক্রিকেটার",
-]
+CRICINFO_EXT_RE = re.compile(
+    r"https?://(?:www\.)?(?:espn)?cricinfo\.com/(?:cricketers?|player|ci/content/player)/([a-z0-9-]+)",
+    re.IGNORECASE,
+)
 
 
-def bn_category_pages():
-    pages = {}
-    for category in BN_CATEGORIES:
-        try:
-            data = http_json(
-                BNWIKI_API,
-                {
-                    "action": "query",
-                    "list": "categorymembers",
-                    "cmtitle": category,
-                    "cmlimit": "500",
-                    "cmtype": "page",
-                    "cmprop": "title",
-                    "format": "json",
-                    "formatversion": "2",
-                },
-            )
-        except RuntimeError:
-            continue
-        for member in data.get("query", {}).get("categorymembers", []):
-            title = member["title"]
-            if title.startswith("তালিকা") or "list of" in title.lower():
-                continue
-            pages[title] = category
-    return pages
-
-
-def enrich_from_bn_categories(players):
-    bn_pages = bn_category_pages()
-    print("→ বাংলা উইকি থেকে {} ক্রিকেটার পাওয়া গেছে".format(len(bn_pages)))
-    if not bn_pages:
-        return
-
-    # bn পেজের সাথে সংযুক্ত ইংরেজি নাম বের করার জন্য langlinks
-    by_en_name = {}
-    for group in chunked(sorted(bn_pages), 40):
-        try:
-            data = http_json(
-                BNWIKI_API,
-                {
-                    "action": "query",
-                    "prop": "langlinks|pageimages",
-                    "lllang": "en",
-                    "lllimit": "500",
-                    "piprop": "thumbnail",
-                    "pithumbsize": "640",
-                    "titles": "|".join(group),
-                    "format": "json",
-                    "formatversion": "2",
-                },
-            )
-        except RuntimeError:
-            continue
-        for page in data.get("query", {}).get("pages", []):
-            en_name = None
-            for link in page.get("langlinks", []):
-                if link.get("lang") == "en":
-                    en_name = link.get("title")
-                    break
-            key = normalize_name(en_name or page["title"])
-            by_en_name[key] = {
-                "bn_title": page["title"],
-                "image": (page.get("thumbnail") or {}).get("source"),
-            }
-
-    updated_bn = updated_img = 0
-    for player in players:
-        info = by_en_name.get(normalize_name(player["name"])) or by_en_name.get(
-            normalize_name(player["page_title"])
-        )
-        if not info:
-            continue
-        if not player.get("name_bn") or player.get("name_bn_source") != "bn.wikipedia":
-            player["name_bn"] = info["bn_title"]
-            player["name_bn_source"] = "bn.wikipedia"
-            updated_bn += 1
-        if not player.get("image") and info["image"]:
-            player["image"] = info["image"]
-            updated_img += 1
-
-    print("   নাম আপডেট: {} | নতুন ছবি: {}".format(updated_bn, updated_img))
-
-
-def enrich_from_wikidata_sitelinks(players):
-    """যাদের এখনো ছবি নেই: Wikidata → enwiki pageimage (সর্বশেষ চেষ্টা)।"""
-    pending = {}
-    for player in players:
-        if player.get("image") or not player.get("wikidata"):
-            continue
-        qid = player["wikidata"].rsplit("/", 1)[-1]
-        pending[qid] = player
-    if not pending:
-        return
-
-    print("→ {} জনের ছবি Wikidata sitelinks থেকে শেষ চেষ্টা...".format(len(pending)))
+def add_cricinfo_links_from_extlinks(players):
+    """যাদের লিস্ট পেজে পাওয়া যায়নি, তাদের উইকি পেজের extlinks থেকে।"""
+    pending = [p for p in players if not p.get("cricinfo")]
     found = 0
-    for group in chunked(sorted(pending), 40):
+
+    for group in chunked(pending, 40):
+        titles = [p["page_title"] for p in group]
         try:
             data = http_json(
-                WIKIDATA_API,
-                {
-                    "action": "wbgetentities",
-                    "ids": "|".join(group),
-                    "props": "sitelinks",
-                    "sitefilter": "enwiki",
-                    "format": "json",
-                },
-            )
-        except RuntimeError:
-            continue
-        titles = []
-        qid_by_title = {}
-        for qid, entity in data.get("entities", {}).items():
-            sitelink = (entity.get("sitelinks") or {}).get("enwiki")
-            if sitelink:
-                titles.append(sitelink["title"])
-                qid_by_title[sitelink["title"]] = qid
-        if not titles:
-            continue
-        try:
-            page_data = http_json(
                 ENWIKI_API,
                 {
                     "action": "query",
-                    "prop": "pageimages",
-                    "piprop": "thumbnail",
-                    "pithumbsize": "640",
+                    "prop": "extlinks",
+                    "ellimit": "500",
                     "titles": "|".join(titles),
                     "redirects": "1",
                     "format": "json",
@@ -579,13 +439,64 @@ def enrich_from_wikidata_sitelinks(players):
             )
         except RuntimeError:
             continue
-        for page in page_data.get("query", {}).get("pages", []):
-            thumb = (page.get("thumbnail") or {}).get("source")
-            qid = qid_by_title.get(page.get("title"))
-            if thumb and qid in pending:
-                pending[qid]["image"] = thumb
+
+        by_title = {}
+        for page in data.get("query", {}).get("pages", []):
+            by_title[page.get("title")] = page.get("extlinks", [])
+        for normalized in data.get("query", {}).get("normalized", []):
+            by_title[normalized["from"]] = by_title.get(normalized["to"], [])
+        for redirect in data.get("query", {}).get("redirects", []):
+            by_title[redirect["from"]] = by_title.get(redirect["to"], [])
+
+        for player in group:
+            for link in by_title.get(player["page_title"], []):
+                match = CRICINFO_EXT_RE.search(link.get("url", ""))
+                if not match:
+                    continue
+                profile_id = match.group(1).split("?")[0].strip("/").lower()
+                if not is_valid_cricinfo_id(profile_id):
+                    continue
+                player["cricinfo"] = "https://www.espncricinfo.com/cricketers/{}".format(profile_id)
                 found += 1
-    print("   নতুন ছবি পাওয়া গেছে: {}".format(found))
+                break
+
+    print("→ extlinks থেকে অতিরিক্ত cricinfo লিংক: {}".format(found))
+
+
+def add_cricinfo_images(players):
+    """ESPNcricinfo প্রোফাইল পেজের ভেতরের JSON থেকে খেলোয়াড়ের আসল ছবি।"""
+    done = 0
+    for player in players:
+        if done >= CRICINFO_FETCH_LIMIT:
+            break
+        url = player.get("cricinfo")
+        if not url or player.get("image"):
+            continue
+        done += 1
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                html = resp.read().decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001
+            continue
+
+        image = None
+        # Next.js-এর ভেতরের JSON-এ imageId / defaultImageId
+        match = re.search(r'"imageId"\s*:\s*"([A-Za-z0-9_./-]+)"', html)
+        if match:
+            image = "https://img1.hscicdn.com/image/upload/f_auto,t_ds_square_w_320/lsci/" + match.group(1)
+
+        if not image:
+            generic = re.search(
+                r'(https://img1\.hscicdn\.com/image/upload/[^"\']*PICTURES/CMS/\d+/\d+\.\d+\.png)', html
+            )
+            if generic:
+                image = generic.group(1)
+
+        if image:
+            player["image"] = image
+            player["image_original"] = image
+            player["image_source"] = "ESPNcricinfo"
 
 
 # --------------------------------------------------------------------------- #
@@ -737,6 +648,7 @@ def build_dataset():
 
     print("→ ESPNcricinfo প্রোফাইল লিংক যোগ হচ্ছে...")
     add_cricinfo_links(players)
+    add_cricinfo_links_from_extlinks(players)
 
     # বাংলা উইকি আর্টিকেল না থাকলে প্রতিলিপি + বাংলা বর্ণনা
     for player in players:
@@ -776,6 +688,7 @@ def build_dataset():
     men = sum(1 for p in players if p["gender"] == "men")
     women = len(players) - men
     with_image = sum(1 for p in players if p["image"])
+    with_cricinfo = sum(1 for p in players if p.get("cricinfo"))
 
     return {
         "meta": {
@@ -797,6 +710,8 @@ def build_dataset():
                 "https://en.wikipedia.org/wiki/Category:Bangladesh_women_Twenty20_International_cricketers",
                 "https://www.wikidata.org",
                 "https://commons.wikimedia.org",
+                "https://www.espncricinfo.com",
+                "https://bn.wikipedia.org",
             ],
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "count": {
@@ -805,6 +720,7 @@ def build_dataset():
                 "women": women,
                 "with_image": with_image,
                 "without_image": len(players) - with_image,
+                "with_cricinfo": with_cricinfo,
             },
             "license_note": (
                 "Player photos are hosted on Wikimedia Commons under their respective free "
@@ -876,7 +792,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="stat">মোট <b>{total}</b> জন</div>
     <div class="stat">পুরুষ <b>{men}</b></div>
     <div class="stat">নারী <b>{women}</b></div>
-    <div class="stat">ছবি আছে <b>{with_image}</b></div>
+    <div class="stat">ছবি আছে <b>{with_image}</b> / {total}</div>
   </div>
 </header>
 <div class="toolbar">
@@ -921,6 +837,7 @@ function render() {{
         </div>
         <div class="links">
           <a href="${{esc(p.wikipedia)}}" target="_blank" rel="noopener">Wikipedia</a>
+          ${{p.cricinfo ? `<a href="${{esc(p.cricinfo)}}" target="_blank" rel="noopener">Cricinfo</a>` : ''}}
           ${{p.wikidata ? `<a href="${{esc(p.wikidata)}}" target="_blank" rel="noopener">Wikidata</a>` : ''}}
         </div>
       </div>

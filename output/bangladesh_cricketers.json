@@ -15,14 +15,14 @@
       "https://www.espncricinfo.com",
       "https://bn.wikipedia.org"
     ],
-    "generated_at": "2027-01-01T03:36:26Z",
+    "generated_at": "2027-01-01T11:51:07Z",
     "count": {
       "total": 223,
       "men": 175,
       "women": 48,
       "with_image": 80,
       "without_image": 143,
-      "with_cricinfo": 217
+      "with_cricinfo": 218
     },
     "license_note": "Player photos are hosted on Wikimedia Commons under their respective free licenses; attribution is available on each image_page.",
     "generator": "https://github.com/mdmukul120/Mukul/blob/main/bangladesh_cricketers.py"
@@ -1252,7 +1252,7 @@
       "image_page": null,
       "wikipedia": "https://en.wikipedia.org/wiki/Mahfijul_Islam",
       "wikidata": "https://www.wikidata.org/wiki/Q142174445",
-      "cricinfo": null,
+      "cricinfo": "https://www.espncricinfo.com/cricketers/989883",
       "page_title": "Mahfijul Islam",
       "name_bn_source": "transliteration",
       "image_source": null
